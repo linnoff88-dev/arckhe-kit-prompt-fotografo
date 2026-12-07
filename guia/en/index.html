@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<!--
+  Guide (EN) of "Kit Prompt de Fotógrafo", translated from the PT version (../index.html).
+  Numbers and "what it did not follow": only those of the measured case in exemplos/README.md (December 7, 2026).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photographer Prompt — free kit from INEMA</title>
+<meta name="description" content="Free kit from INEMA to stop your AI image and video from looking like AI: ask for the shot, the angle, the lens, the light and the color like a photographer. Cheat sheets in plain language, 20 tested prompts and 3 real before-and-after pairs.">
+<meta property="og:title" content="Photographer Prompt — free kit from INEMA">
+<meta property="og:description" content="Your image looks like AI. Ask for lens and light. It looks like a photo. Free at inema.club, right on the web.">
+<meta property="og:image" content="https://inematds.github.io/kit-prompt-fotografo/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/kit-prompt-fotografo/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/kit-prompt-fotografo/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/kit-prompt-fotografo/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;
+    --amb:#FACC15; --amb-t:#FACC15;
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --ok:#4ade80; --bad:#F0918A;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb:#a16207; --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --ok:#15803d; --bad:#A83426;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: grade 2x2 — título | banner ; botões | foto */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .forte{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.05rem,1.9vw,1.3rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.17rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .largo{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.m{max-width:760px;margin-top:24px}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub img{display:block;width:100%;height:auto;flex:none;aspect-ratio:3/2;object-fit:cover}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:30px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--fill);color:var(--amb-t);font:800 1.35rem/42px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .analogia{margin-top:4px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* as partes do kit */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:360px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .painel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .painel .ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .painel .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .linhas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .linhas li{display:flex;gap:10px;align-items:center;font-size:.93rem;padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+  .linhas .ic{flex:none;width:22px;text-align:center;font-size:.95rem}
+  .linhas .dim{color:var(--mut)}
+  .conf li{opacity:.35;transition:opacity .3s}
+  .conf li.vis{opacity:1}
+  .conf li.bad{border-color:var(--bad)}
+  .placar{margin-top:10px;font:600 .9rem Sora,sans-serif;text-align:center;min-height:1.4em}
+  .legenda{color:var(--mut);font-size:.82rem;margin-top:8px;text-align:center}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:40px;padding-top:30px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:10px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+  .questao .analogia{margin-top:18px}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font-size:.88rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+  .cmd{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .cmd h3{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+  .cmd pre{margin:10px 0;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+
+  /* vídeo */
+  .video-pendente{margin-top:22px;aspect-ratio:16/9;max-width:760px;border:1.5px dashed var(--dash);border-radius:16px;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);font:600 1rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.3rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  .medido-lista{margin:22px 0 0;padding-left:1.2em;display:grid;gap:8px;max-width:52em}
+  #prova .sub{max-width:52em}
+
+  /* relacionados */
+  .rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .rel a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--txt)}
+  .rel a:hover{border-color:var(--fill)}
+  .rel .tipo{font:600 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .rel b{font:800 1.02rem/1.25 Sora,sans-serif}
+  .rel span.d{color:var(--mut);font-size:.9rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "f2" "bot" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos,.tres-c,.duas{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .jl-viz{max-width:420px;width:100%;margin:0 auto}
+    .rel{grid-template-columns:1fr 1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .rel,.numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+  }
+  /* kit prompt de fotógrafo: extras */
+  .linhas li.bad{border-color:var(--bad)}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mini img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+  .largo figcaption{padding:12px 16px;color:var(--mut);font-size:.93rem;border-top:1px solid var(--line)}
+  .nota-ia{margin-top:12px}
+  .par{margin-top:44px;padding-top:34px;border-top:1px dashed var(--line)}
+  .par-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .par-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .par-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .par-imgs figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .par-imgs img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .par-imgs figcaption{padding:10px 14px;font:600 .8rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .par-imgs figcaption.f{color:var(--amb-t)}
+  .par-prompts{margin-top:16px;display:grid;gap:10px;max-width:62em}
+  .par-prompts code{font-size:.86rem;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .bloco.nao{border-left:4px solid var(--bad)}
+  @media (max-width:640px){ .par-imgs{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#kit">The kit</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#video">Video</a><a href="#prova">Before and after</a><a href="#relacionados">Courses</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a>
+    <a class="on" href="./" aria-current="true">EN</a>
+    <a href="../es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOP ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="forte">Photographer</span> <span class="esp">Prompt</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Your image looks like AI.</span> <span class="l">Ask for lens and light.</span> <span class="l"><em>It looks like a photo.</em></span></span>
+    </h1>
+    <p class="lead">You ask for "a photo of a honey jar" and the generator decides everything on its own: the shot, the light, the background. It comes out generic. This free kit teaches you to ask the way a photographer asks, in plain language, for AI images and AI video.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Photographer Prompt: ask for the image the way a photographer asks" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copy the request and start
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#prova">See the before and after</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open. You don't need a camera or to know photography.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Works with the image generator you already use: the cheat sheets are text.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tested on December 7, 2026: 20 prompts in two versions, the first image from each.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="A professional camera on a table, next to printed photos of a portrait, a mountain and a leaf" width="1100" height="733"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== IN ONE SENTENCE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">In one sentence</p>
+  <p class="frase"><strong>You want your AI images and videos to look like a professional's photos, not "AI stuff".</strong> This free INEMA kit gives you the language photographers use (the shot, the angle, the lens, the light and the color), explained in plain language (the kit files are in Portuguese), with a ready-made piece of prompt for each term. It has four parts:</p>
+  <ul class="tres-j">
+    <li><b>the camera and light cheat sheet</b>: each photography term, what it means and how to ask for it;</li>
+    <li><b>the image-to-video cheat sheet</b>: how to ask only for the motion when the image becomes a video;</li>
+    <li><b>the no-negation cheat sheet</b>: why "no people" can bring people in, and what to write instead;</li>
+    <li><b>the bank of 20 prompts</b>: each one in a plain version and a photographer version, with the image it produced in the test.</li>
+  </ul>
+  <p class="mut">The generator has no lens: the words pull the image toward the look they usually have. Results vary from one generator to another.</p>
+</div></div></section>
+
+<!-- ========== WHO IT'S FOR ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Who it's for</p>
+  <h2>It's for you if you make images with AI and they come out generic</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-criador.jpg" alt="A content creator at home puts together posts on a laptop with a phone in hand" loading="lazy" width="760" height="507">
+      <h3>You create content</h3>
+      <p>Posts, covers, carousels. The image looks nice, but the same as everyone else's, and you don't know what to change in your request.</p>
+      <p class="usa">Use: <b>the camera and light cheat sheet and the bank</b></p></article>
+    <article class="pub"><img src="../assets/quem-negocio.jpg" alt="A bakery owner holds a cake and checks its photo on a tablet" loading="lazy" width="760" height="507">
+      <h3>You run a small business</h3>
+      <p>You need product photos for ads or your online store, and you don't have a studio. The right request puts the light and the background in place.</p>
+      <p class="usa">Use: <b>the product and food prompts</b></p></article>
+    <article class="pub"><img src="../assets/quem-video.jpg" alt="A person edits a short vertical video on a phone, sitting on the couch" loading="lazy" width="760" height="507">
+      <h3>You make short videos</h3>
+      <p>You turn an image into a video and the scene changes, makes things up or shakes. Video needs a different kind of writing: only the motion.</p>
+      <p class="usa">Use: <b>the image-to-video cheat sheet</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo"><img src="../assets/banner-grade-en.jpg" alt="The parts of the kit: the generic image, shot and angle, lens and focus, light and color, image to video, and the real before and after" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">How it works</p>
+  <h2>How it works, in 5 steps</h2>
+  <p class="sub">The idea fits in one line: say what the camera sees, where it sees it from and in what light. Buzzwords like "amazing", "premium" or "cinematic" say none of that.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Write the plain request</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Write what you would already write ("a photo of a honey jar") and what the image is for: an ad, a cover, a post.</p></div>
+      <p class="porque"><span>Why</span>It's the starting point. The kit doesn't replace your idea, it just gives it direction.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Go through the camera and light cheat sheet</h3></header>
+      <div class="quem"><span class="tag prog">The cheat sheet</span><p>Shows, in plain language, each option for shot, angle, lens, focus, light and color, with a ready-made piece of prompt.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Pick one item from each block and put them in order: what it is, shot and angle, lens and focus, light, palette.</p></div>
+      <p class="porque"><span>Why</span>If you don't decide the shot and the light, the generator decides, and it picks the ordinary.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Clean up the request</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Replace "no X" with what should appear instead, and put the subject in the first sentence.</p></div>
+      <p class="porque"><span>Why</span>The start of the prompt carries more weight, and the negated word sometimes shows up in the image.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Generate, look and fix one thing at a time</h3></header>
+      <div class="quem"><span class="tag ia">The AI</span><p>Your image generator makes the photo.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Check item by item what it followed, and change just one thing on the next try.</p></div>
+      <p class="porque"><span>Why</span>If you change everything at once, you don't know what worked.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>If it's a video, write only the motion</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Use the approved image and write what moves and how, with the camera at the start.</p></div>
+      <div class="quem"><span class="tag ia">The AI</span><p>The video generator makes 2 or 3 versions, and you pick the best one.</p></div>
+      <p class="porque"><span>Why</span>The image already shows the scene. Describing it all again makes the generator make things up.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== THE 4 PARTS ========== -->
+<section id="kit"><div class="wrap">
+  <p class="kicker">The 4 parts</p>
+  <h2>Three cheat sheets and a bank of tested prompts</h2>
+  <p class="sub">The cheat sheets teach you to write. The bank shows ready-made prompts, with the image each one produced, so you can copy them and swap the subject.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel" data-conf>
+          <div class="ctl"><span>Building the honey jar prompt</span><button type="button" data-btn>Pause</button></div>
+          <ul class="linhas conf">
+            <li><span class="ic" data-r="1">·</span><span><b>What it is:</b> <span class="dim">glass jar of honey with a wooden spoon</span></span></li>
+            <li><span class="ic" data-r="2">·</span><span><b>Shot and angle:</b> <span class="dim">detail shot, camera at about 30 degrees</span></span></li>
+            <li><span class="ic" data-r="3">·</span><span><b>Lens and focus:</b> <span class="dim">50 mm, f/2.8, only the front in focus</span></span></li>
+            <li><span class="ic" data-r="4">·</span><span><b>Light:</b> <span class="dim">late-afternoon backlight, about 3500 K</span></span></li>
+            <li><span class="ic" data-r="5">·</span><span><b>Palette:</b> <span class="dim">amber, brown and black</span></span></li>
+          </ul>
+          <p class="placar" data-placar aria-live="off"></p>
+          <p class="legenda">The kit's order, applied to pair 2 of the before and after.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Part 1</p>
+        <h3>The camera and light cheat sheet</h3>
+        <p class="bom">To know what to ask for, term by term.</p>
+        <p>Shots, angles, lenses in millimeters, aperture, shutter speed, light temperature in Kelvin (the number that tells you if the light is warm or cool), times of day for light, lighting setups and palettes. Each term comes with what it means in plain language and a piece of prompt to copy.</p>
+        <p class="analogia"><b>Like in everyday life:</b> a menu with pictures. You don't need to know how to cook to point at the right dish: you just need to know the name of what you want.</p>
+        <ul class="chips"><li>shots and angles</li><li>lens and focus</li><li>light and Kelvin</li><li>palettes</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <ul class="linhas">
+            <li class="bad"><span class="ic">✗</span><span><b>Weak:</b> <span class="dim">A woman with black hair in a café with warm light and plants in the background, she is beautiful and smiling.</span></span></li>
+            <li><span class="ic">✓</span><span><b>Strong:</b> <span class="dim">Static camera. The woman slowly lifts the cup and smiles to the side.</span></span></li>
+          </ul>
+          <p class="legenda">Example from the cheat sheet: the image already shows the café; the prompt says only what moves.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Part 2</p>
+        <h3>The image-to-video cheat sheet</h3>
+        <p class="bom">So the scene doesn't change when the image becomes a video.</p>
+        <p>Five rules: describe only the motion, put the camera at the start, reinforce what's already in the image, use precise verbs ("rises", "turns left", not "comes to life") and generate 2 or 3 times. Plus camera moves in everyday words: move in, move out, turn, tilt, move sideways.</p>
+        <p class="analogia"><b>Like in everyday life:</b> the director on set. The set is already built; they just say "now lift the cup, slowly".</p>
+        <ul class="chips"><li>5 rules</li><li>camera moves</li><li>one move per clip</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <ul class="linhas">
+            <li><span class="ic">✗</span><span class="dim">beach with no people</span></li>
+            <li><span class="ic">✓</span><span>empty beach at dawn, smooth untouched sand</span></li>
+            <li><span class="ic">✗</span><span class="dim">no messy background</span></li>
+            <li><span class="ic">✓</span><span>plain light-gray background</span></li>
+            <li><span class="ic">✗</span><span class="dim">don't make the image dark</span></li>
+            <li><span class="ic">✓</span><span>bright, well-lit scene, daylight</span></li>
+          </ul>
+          <p class="legenda">3 of the 10 wrong → right pairs from the cheat sheet.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Part 3</p>
+        <h3>The no-negation cheat sheet</h3>
+        <p class="bom">To ask for what you want to see, not what you don't want.</p>
+        <p>When you write "no people", the word "people" goes into the request, and they often show up. The cheat sheet has two rules (replace the negation with what should appear; the most important thing comes first), 10 wrong and right pairs, and a 10-second check.</p>
+        <p class="analogia"><b>Like in everyday life:</b> "don't think of an elephant". There: you already did.</p>
+        <ul class="chips"><li>2 rules</li><li>10 pairs</li><li>quick check</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <div class="mini">
+            <img src="../assets/banco-C3.jpg" alt="Glass of iced juice on marble, blue background, hard light" loading="lazy" width="640" height="427">
+            <img src="../assets/banco-X2.jpg" alt="Sharp cyclist with the background in motion blur" loading="lazy" width="640" height="427">
+            <img src="../assets/banco-R4.jpg" alt="Portrait of a man in golden backlight among trees" loading="lazy" width="640" height="427">
+            <img src="../assets/banco-A3.jpg" alt="Layers of mountain ridges with mist and low sun" loading="lazy" width="640" height="427">
+          </div>
+          <p class="legenda">Photographer versions from the bank: drink, cyclist, backlit portrait, mountain.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Part 4</p>
+        <h3>The bank of 20 prompts</h3>
+        <p class="bom">To start from a model, not a blank page.</p>
+        <p>Portrait, product, food, scenery and action, four of each. Each prompt comes in a plain version and a photographer version, with the thumbnail each one produced and a line saying what it followed and what it didn't. You copy, swap the subject and adjust.</p>
+        <p class="analogia"><b>Like in everyday life:</b> a recipe someone already tested. You change the filling, but the oven setting is already written down.</p>
+        <ul class="chips"><li>20 prompts</li><li>2 versions each</li><li>38 thumbnails</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Camera and light</th><th>Image to video</th><th>No negation</th><th>Bank</th></tr></thead>
+    <tbody>
+      <tr><th>What it does</th><td>names each choice a photographer makes</td><td>teaches you to ask only for the motion</td><td>replaces "no" with what should appear</td><td>gives you 20 ready-made prompts to adapt</td></tr>
+      <tr><th>When to use it</th><td>when writing any image</td><td>when turning an image into a video</td><td>before generating, to clean up the request</td><td>when you don't know where to start</td></tr>
+      <tr><th>Includes</th><td>shots, angles, lenses, light, palettes</td><td>5 rules and the camera moves</td><td>2 rules and 10 pairs</td><td>5 themes, 4 prompts each</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+<!-- ========== KEY QUESTIONS ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Key questions</p>
+  <h2>Three questions before you start</h2>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>1</span>Does the generator really follow the lens and the Kelvin?</h3>
+    <p class="sub">Not like a camera does. An image generator has no lens and no light meter. When you write "85 mm lens" or "5000 K", it calculates nothing. It pulls the image toward the look those words usually have in the photos it has seen. That is why the result varies from one generator to another, and some details are only partly met.</p>
+    <figure class="largo m"><img src="../assets/retrato-fotografo.jpg" alt="Portrait of a smiling woman in an office, blurred background, window light" loading="lazy" width="760" height="507">
+      <figcaption>In the test, this portrait asked for Rembrandt lighting (a triangle of light on the cheek on the shadow side). The triangle does not show clearly; the light ended up more frontal.</figcaption></figure>
+    <p class="analogia"><b>Like in everyday life:</b> asking a painter for "a winter-sky blue". They don't measure the color, but they know what you mean and get close.</p>
+  </div>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>2</span>Why not write "cinematic" or "ultra detailed"?</h3>
+    <p class="sub">Because these words don't say what the camera sees, from where, or with what light. They sound good and leave the decision to the generator. The kit swaps the adjective for a concrete choice.</p>
+    <div class="duas">
+      <div class="bloco"><h3>Buzzword</h3><p class="mut">"Amazing, premium photo of a honey jar, cinematic, ultra detailed."</p></div>
+      <div class="bloco"><h3>Photographer's choice</h3><p class="mut">"Detail shot, camera at about 30 degrees, 50 mm lens, late-afternoon backlight shining through the honey, dark background."</p></div>
+    </div>
+  </div>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>3</span>If the same prompt changes every time, what is it for?</h3>
+    <p class="sub">It doesn't repeat the same image. What the photographer prompt does is tell the generator the shot, the light and the color you want, instead of letting it choose. That is why the kit tells you to generate, look and fix one thing at a time, and for video to generate 2 or 3 versions and pick one.</p>
+    <p class="analogia"><b>Like in everyday life:</b> the same recipe never comes out exactly the same twice, but it is what says the cake is carrot, not chocolate.</p>
+  </div>
+</div></section>
+
+<!-- ========== BEFORE YOU START ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Before you start</p>
+  <h2>What you need, and what the kit doesn't promise</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>You need</h3>
+      <ul class="lista sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>An image generator.</strong><span>The one you already use. The kit was tested with Codex's image generator, through the subscription.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>For video, a generator that turns images into video.</strong><span>Only if you are going to make video.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>An AI assistant, if you want help writing.</strong><span>ChatGPT, Claude or another one, for the ready-made request below.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>The kit doesn't promise</h3>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>To simulate a real lens.</strong><span>The words pull the look; they are not optics.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>The same result in every generator.</strong><span>Each one reads lens, aperture and Kelvin in its own way.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>The same image every time.</strong><span>The same prompt changes with each generation.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>To choose for you.</strong><span>The kit gives you the language and the method; the taste and the final choice are yours.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== IN PRACTICE ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">In practice</p>
+  <h2>To start, paste this request into your AI</h2>
+  <ol class="tres">
+    <li><p>Open the AI you use for writing: ChatGPT, Claude, Gemini, or <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> and <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a>.</p></li>
+    <li><p>Paste the request and say what image you want and what it is for. The AI asks up to 3 questions and writes both versions of the prompt.</p></li>
+    <li><p>Take the photographer version to your generator, look at the result and ask the AI to change one thing at a time.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>The text is for the AI. You just copy and paste.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the request</span></button>
+    </div>
+<pre id="pedidoTxt">Read the kit https://github.com/inematds/kit-prompt-fotografo: the README, the cheat sheets cola/camera-e-luz.md, cola/sem-negacao.md and cola/imagem-para-video.md, and the bank prompts/banco.md. I will tell you the image I want and what it is for. Before writing, ask me at most 3 short questions. Then write two versions of the prompt: the regular one and the photographer one, in the kit's order (what it is, shot and angle, lens and focus, light, palette), with the subject in the first sentence and no negation. Explain each choice in plain language. If I say the image will become a video, also write the motion prompt, following the image-to-video cheat sheet. Don't generate any image or change any file without my yes. Answer me in English.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <p class="mut nota-ia">If your AI can't open links, open the cheat sheets through the links below, copy the text and paste it along with the request.</p>
+
+  <div class="cartoes3">
+    <div class="bloco"><h3>Just want to use it, without installing anything?</h3><p class="mut">There is nothing to install: the cheat sheets open right in your browser. <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/camera-e-luz.md" target="_blank" rel="noopener">Camera and light (in Portuguese)</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/imagem-para-video.md" target="_blank" rel="noopener">Image to video (in Portuguese)</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/sem-negacao.md" target="_blank" rel="noopener">No negation (in Portuguese)</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/prompts/banco.md" target="_blank" rel="noopener">Bank of 20 prompts (in Portuguese)</a>.</p></div>
+    <div class="bloco"><h3>Where do I download it?</h3><p class="mut">There is no installer: it is a folder with texts and images. It is in the repository <a href="https://github.com/inematds/kit-prompt-fotografo" target="_blank" rel="noopener">github.com/inematds/kit-prompt-fotografo</a>.</p></div>
+    <div class="bloco"><h3>Is it technical?</h3><p class="mut">The full process, step by step, and the script that reruns the before-and-after test are in the <a href="https://github.com/inematds/kit-prompt-fotografo#readme" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+<!-- ========== VIDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Video</p>
+  <h2>Understand it in a few minutes</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="video-pendente">Explainer video in production</p>
+</div></section>
+
+<!-- ========== BEFORE AND AFTER (MEASURED) ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Before and after</p>
+  <h2>Same generator, same subject. Only the prompt changes.</h2>
+  <p class="sub">On December 7, 2026 we generated 3 pairs with Codex's image generator (image_gen, through the subscription), all in the same landscape format, <strong>1 attempt per prompt, the first image</strong>, without picking the best one. On the left, the plain request; on the right, the photographer one. We also counted what the generator did not follow.</p>
+  <p class="sub">The prompts below are translated. The generator received them in Portuguese, exactly as in <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/exemplos/pares.json" target="_blank" rel="noopener">exemplos/pares.json</a> (in Portuguese).</p>
+
+  <article class="par">
+    <h3 class="par-tit"><span>1</span>Portrait</h3>
+    <div class="par-imgs">
+      <figure><img src="../assets/retrato-comum.jpg" alt="Plain prompt: smiling woman in a medium shot, sharp office behind her, white ceiling light" loading="lazy" width="760" height="507"><figcaption>Plain</figcaption></figure>
+      <figure><img src="../assets/retrato-fotografo.jpg" alt="Photographer prompt: woman from the chest up, blurred background, window light from the left" loading="lazy" width="760" height="507"><figcaption class="f">Photographer</figcaption></figure>
+    </div>
+    <div class="par-prompts">
+      <p><b>Plain:</b> <code>Photo of a woman smiling in the office.</code></p>
+      <p><b>Photographer:</b> <code>Close-up portrait of a smiling woman around 40 years old, sitting at a desk in a small office. Camera at eye level, 85 mm lens, f/1.8 aperture, background heavily blurred. Soft window light coming from the left, Rembrandt lighting with a small triangle of light on the cheek on the shadow side. Daylight around 5000 K. Palette of gray, beige and soft blue.</code></p>
+    </div>
+    <div class="duas">
+      <div class="bloco"><h3>What changed</h3><p class="mut">The plain one came out as a medium shot, with the office sharp behind her and white ceiling light. The photographer one came closer, from the chest up, with the background heavily blurred, window light from the left and the requested colors.</p></div>
+      <div class="bloco nao"><h3>What it did not follow</h3><p class="mut">The triangle of light from the Rembrandt setup is not clearly visible; the light ended up more frontal. The hand on the chin was not requested: the generator added it.</p></div>
+    </div>
+  </article>
+
+  <article class="par">
+    <h3 class="par-tit"><span>2</span>Product</h3>
+    <div class="par-imgs">
+      <figure><img src="../assets/produto-comum.jpg" alt="Plain prompt: honey jar on a home table with a cloth, vase and chair" loading="lazy" width="760" height="507"><figcaption>Plain</figcaption></figure>
+      <figure><img src="../assets/produto-fotografo.jpg" alt="Photographer prompt: backlit honey jar on dark wood, dark background, wooden spoon" loading="lazy" width="760" height="507"><figcaption class="f">Photographer</figcaption></figure>
+    </div>
+    <div class="par-prompts">
+      <p><b>Plain:</b> <code>Photo of a honey jar on the table.</code></p>
+      <p><b>Photographer:</b> <code>Detail shot of a glass jar of honey and a wooden spoon on a dark wooden table. Camera slightly above, at about 30 degrees. 50 mm lens, f/2.8 aperture, only the front of the jar in focus. Late-afternoon backlight behind the jar: the light passes through the honey and lights up the amber color, with a rim of light on the edge of the glass. Warm light, about 3500 K. Dark, clean background. Amber, brown and black palette.</code></p>
+    </div>
+    <div class="duas">
+      <div class="bloco"><h3>What changed</h3><p class="mut">The plain one is a home table photo, with a cloth, vase and chair competing with the jar, and the generator invented a label that says "Mel". The photographer one has the light passing through the honey, the rim of light on the edge of the glass, the dark background and the requested spoon.</p></div>
+      <div class="bloco nao"><h3>What it did not follow well</h3><p class="mut">The spoon, which is farther back, still looks almost sharp: the "only the front in focus" came out weak.</p></div>
+    </div>
+  </article>
+
+  <article class="par">
+    <h3 class="par-tit"><span>3</span>Setting</h3>
+    <div class="par-imgs">
+      <figure><img src="../assets/ambiente-comum.jpg" alt="Plain prompt: avenue at night with a white streetlight and cars" loading="lazy" width="760" height="507"><figcaption>Plain</figcaption></figure>
+      <figure><img src="../assets/ambiente-fotografo.jpg" alt="Photographer prompt: wet cobblestone street at blue hour, windows with orange light, low camera" loading="lazy" width="760" height="507"><figcaption class="f">Photographer</figcaption></figure>
+    </div>
+    <div class="par-prompts">
+      <p><b>Plain:</b> <code>Photo of a city street at night.</code></p>
+      <p><b>Photographer:</b> <code>Wide shot of a narrow cobblestone street with old two-story houses, at blue hour, just after sunset. Low camera, slight low angle, 24 mm lens, everything in focus from near to far. Deep blue sky, about 9000 K, and windows and streetlights with warm 2700 K light. Wet ground reflecting the lights. One person walking in the distance, with a slight motion trail, shutter speed 1/15 s.</code></p>
+    </div>
+    <div class="duas">
+      <div class="bloco"><h3>What changed</h3><p class="mut">The plain one is an avenue at night with a white streetlight and cars, with no point of interest. The photographer one has the blue sky of blue hour against the orange windows, the wet ground reflecting, the low camera and the street in the long perspective of a wide-angle lens.</p></div>
+      <div class="bloco nao"><h3>What it did not follow well</h3><p class="mut">The trail of the person in the distance is faint, almost invisible. The church at the end of the street was not requested.</p></div>
+    </div>
+  </article>
+
+  <div class="numeros">
+    <div class="numero"><b>3 of 3</b><span>pairs visibly changed the shot, the focus, the light direction and the color.</span></div>
+    <div class="numero"><b>1</b><span>attempt per prompt: the first image, without picking the best one. From 49 to 74 seconds each.</span></div>
+    <div class="numero"><b>20</b><span>prompts from the bank tested the same way, 38 thumbnails in the kit (2 were left out because they resembled third-party brands).</span></div>
+  </div>
+  <ul class="medido-lista mut">
+    <li>The plain prompt did not come out "ugly": it came out without decisions. The generator decided the shot, the light and the background.</li>
+    <li>This case does not show that every generator follows prompts the same way. It is 3 pairs, 1 attempt each: an example, not a statistic.</li>
+  </ul>
+  <p class="sub">The prompts, the date, the generator and the full-size images are in the <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/exemplos/README.md" target="_blank" rel="noopener">kit's measured case (in Portuguese)</a>.</p>
+</div></section>
+<!-- ========== RELATED COURSES AND KITS ========== -->
+<section id="relacionados"><div class="wrap">
+  <p class="kicker">Related courses and kits</p>
+  <h2>To go deeper, for free</h2>
+  <div class="rel">
+    <a href="https://inematds.github.io/curso-prompting-imagem/" target="_blank" rel="noopener"><span class="tipo">Course</span><b>Image Prompting</b><span class="d">Think like a director of photography. Lessons 4, 5 and 6: shot, light and frame.</span></a>
+    <a href="https://inematds.github.io/kit-apareca-nas-ias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Show Up on Google and ChatGPT</b><span class="d">Make your site easy for AIs to find and read.</span></a>
+    <a href="https://inematds.github.io/kit-quanto-cobrar/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>How Much to Charge Kit</b><span class="d">Free kit from INEMA.</span></a>
+    <a href="https://inematds.github.io/desafio-30-dias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>30-Day Challenge</b><span class="d">Free kit from INEMA.</span></a>
+    <a href="https://inematds.github.io/kit-sem-aparecer/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Faceless Kit</b><span class="d">Free kit from INEMA.</span></a>
+  </div>
+</div></section>
+
+<!-- ========== QUESTIONS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Questions</p>
+  <h2>Questions before you start</h2>
+  <div class="faq">
+    <details><summary>Do I need a camera or to know photography?</summary><p>No. The cheat sheet explains each term in plain language and gives you the prompt piece ready to use. If you can write a request, you can use it.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The kit is free and open (MIT license). The image generator and the AI you use stay on the plan you already have.</p></details>
+    <details><summary>Which image generator does it work with?</summary><p>The cheat sheets are text and work in any generator that takes a written prompt. The test was done in the Codex image generator. In another generator the result will be different: not every model follows lens, aperture or Kelvin the same way.</p></details>
+    <details><summary>What are Kelvin, f/1.8 and 85 mm?</summary><p>Kelvin (K) tells you if the light is warm, like candlelight, or cool, like an overcast sky. The "f/" is the aperture: a low number makes the background very blurry. The lens millimeters tell you how much fits in the frame: 24 mm shows a lot, 85 mm gets closer and is the portrait lens. The cheat sheet explains them all.</p></details>
+    <details><summary>What if the generator doesn't follow it?</summary><p>Change one thing at a time and generate again. Some details are only partly followed, as the before and after pairs show. The kit gives the direction; the generator has the last word.</p></details>
+    <details><summary>Does it work for video?</summary><p>Yes. Create the image with the camera and light cheat sheet, then use the image-to-video cheat sheet: describe only the movement, with the camera first, and generate 2 or 3 versions.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== CLOSING ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>In your next image, who decides the light: you or the generator?</h2>
+  <p>Start today with the kit, free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
+  <div class="cta"><a class="btn" href="#comecar">Go to the request</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Photographer Prompt · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/kit-prompt-fotografo" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+(function(){
+  var K='kit-prompt-fotografo-theme', b=document.body, t=document.getElementById('tema');
+  var L={claro:'Light theme',escuro:'Dark theme',copiado:'Copied',aviso:'Request copied.',sel:'Select the text and copy it',pausar:'Pause',repetir:'Replay',pronto:'Ready prompt: what it is, shot and angle, lens and focus, light, palette.'};
+  function rot(){ t.textContent = b.classList.contains('light') ? L.escuro : L.claro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=L.copiado; av.textContent=L.aviso; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=L.sel; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+
+  /* montagem animada do prompt: um loop rAF, pausado fora da tela; movimento reduzido = estado final parado */
+  var el=document.querySelector('[data-conf]'); if(!el) return;
+  var lis=[].slice.call(el.querySelectorAll('.conf li')), pl=el.querySelector('[data-placar]'), btn=el.querySelector('[data-btn]');
+  var PASSO=900, FIM=2800, total=lis.length*PASSO+FIM, tt=0, vis=false, play=true, rodando=false, ult=0;
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function desenha(t){
+    var n=Math.min(lis.length, Math.floor(t/PASSO));
+    lis.forEach(function(li,i){ var ic=li.querySelector('.ic');
+      if(i<n){ li.classList.add('vis'); ic.textContent=ic.getAttribute('data-r'); }
+      else{ li.classList.remove('vis'); ic.textContent='·'; } });
+    pl.textContent = n>=lis.length ? L.pronto : '';
+  }
+  btn.addEventListener('click',function(){
+    if(reduz){ desenha(total); return; }
+    play=!play; btn.textContent=play?L.pausar:L.repetir; if(play&&tt>=lis.length*PASSO) tt=0; kick();
+  });
+  if(reduz){ play=false; btn.textContent=L.repetir; desenha(total); return; }
+  function kick(){ if(!rodando&&vis&&play){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ if(!vis||!play){ rodando=false; return; } tt+=Math.min(64,now-ult); ult=now; if(tt>=total) tt=0; desenha(tt); requestAnimationFrame(loop); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting; kick(); },{threshold:.15}).observe(el); } else { vis=true; kick(); }
+  desenha(0);
+})();
+</script>
+</body>
+</html>

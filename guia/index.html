@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do "Kit Prompt de Fotógrafo". Versões: en/ e es/.
+  Números e "o que não obedeceu": só os do caso medido em exemplos/README.md (07/12/2026).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt de fotógrafo — kit grátis do INEMA</title>
+<meta name="description" content="Kit grátis do INEMA para a sua imagem e o seu vídeo de IA pararem de parecer de IA: peça o plano, o ângulo, a lente, a luz e a cor como um fotógrafo. Colas em português comum, 20 prompts testados e 3 pares antes e depois reais.">
+<meta property="og:title" content="Prompt de fotógrafo — kit grátis do INEMA">
+<meta property="og:description" content="Sua imagem parece de IA. Peça plano, lente e luz. Sai com cara de foto. Grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/kit-prompt-fotografo/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/kit-prompt-fotografo/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/kit-prompt-fotografo/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/kit-prompt-fotografo/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;
+    --amb:#FACC15; --amb-t:#FACC15;
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --ok:#4ade80; --bad:#F0918A;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb:#a16207; --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --ok:#15803d; --bad:#A83426;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: grade 2x2 — título | banner ; botões | foto */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .forte{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.05rem,1.9vw,1.3rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.17rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .largo{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.m{max-width:760px;margin-top:24px}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub img{display:block;width:100%;height:auto;flex:none;aspect-ratio:3/2;object-fit:cover}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:30px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--fill);color:var(--amb-t);font:800 1.35rem/42px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .analogia{margin-top:4px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* as partes do kit */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:360px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .painel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .painel .ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .painel .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .linhas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .linhas li{display:flex;gap:10px;align-items:center;font-size:.93rem;padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+  .linhas .ic{flex:none;width:22px;text-align:center;font-size:.95rem}
+  .linhas .dim{color:var(--mut)}
+  .conf li{opacity:.35;transition:opacity .3s}
+  .conf li.vis{opacity:1}
+  .conf li.bad{border-color:var(--bad)}
+  .placar{margin-top:10px;font:600 .9rem Sora,sans-serif;text-align:center;min-height:1.4em}
+  .legenda{color:var(--mut);font-size:.82rem;margin-top:8px;text-align:center}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:40px;padding-top:30px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:10px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+  .questao .analogia{margin-top:18px}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font-size:.88rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+  .cmd{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .cmd h3{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+  .cmd pre{margin:10px 0;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+
+  /* vídeo */
+  .video-pendente{margin-top:22px;aspect-ratio:16/9;max-width:760px;border:1.5px dashed var(--dash);border-radius:16px;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);font:600 1rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.3rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  .medido-lista{margin:22px 0 0;padding-left:1.2em;display:grid;gap:8px;max-width:52em}
+  #prova .sub{max-width:52em}
+
+  /* relacionados */
+  .rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .rel a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--txt)}
+  .rel a:hover{border-color:var(--fill)}
+  .rel .tipo{font:600 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .rel b{font:800 1.02rem/1.25 Sora,sans-serif}
+  .rel span.d{color:var(--mut);font-size:.9rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "f2" "bot" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos,.tres-c,.duas{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .jl-viz{max-width:420px;width:100%;margin:0 auto}
+    .rel{grid-template-columns:1fr 1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .rel,.numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+  }
+  /* kit prompt de fotógrafo: extras */
+  .linhas li.bad{border-color:var(--bad)}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mini img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+  .largo figcaption{padding:12px 16px;color:var(--mut);font-size:.93rem;border-top:1px solid var(--line)}
+  .nota-ia{margin-top:12px}
+  .par{margin-top:44px;padding-top:34px;border-top:1px dashed var(--line)}
+  .par-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .par-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .par-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .par-imgs figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .par-imgs img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .par-imgs figcaption{padding:10px 14px;font:600 .8rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .par-imgs figcaption.f{color:var(--amb-t)}
+  .par-prompts{margin-top:16px;display:grid;gap:10px;max-width:62em}
+  .par-prompts code{font-size:.86rem;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .bloco.nao{border-left:4px solid var(--bad)}
+  @media (max-width:640px){ .par-imgs{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#kit">O kit</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeo</a><a href="#prova">Antes e depois</a><a href="#relacionados">Cursos</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="forte">Prompt</span> <span class="esp">de fotógrafo</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Sua imagem parece de IA.</span> <span class="l">Peça plano, lente e luz.</span> <span class="l"><em>Sai com cara de foto.</em></span></span>
+    </h1>
+    <p class="lead">Você pede "foto de um pote de mel" e o gerador decide tudo sozinho: o plano, a luz, o fundo. Sai genérico. Este kit grátis ensina a pedir como um fotógrafo pede, em português comum, para imagem e para vídeo de IA.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="Prompt de fotógrafo: peça a imagem como um fotógrafo pede" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#prova">Ver o antes e depois</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. Não precisa de câmera nem saber fotografia.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Serve no gerador de imagem que você já usa: as colas são texto.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testado em 07/12/2026: 20 prompts em duas versões, a primeira imagem de cada.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Uma câmera profissional sobre a mesa, ao lado de fotos impressas de um retrato, uma montanha e uma folha" width="1100" height="733"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase"><strong>Você quer que a sua imagem e o seu vídeo de IA pareçam foto de profissional, não "coisa de IA".</strong> Este kit gratuito do INEMA dá a linguagem que o fotógrafo usa (o plano, o ângulo, a lente, a luz e a cor), explicada em português comum, com um pedaço de prompt pronto para cada termo. Ele traz quatro partes:</p>
+  <ul class="tres-j">
+    <li><b>a cola de câmera e luz</b>: cada termo de fotografia com o que quer dizer e como pedir;</li>
+    <li><b>a cola de imagem para vídeo</b>: como pedir só o movimento quando a imagem vira vídeo;</li>
+    <li><b>a cola sem negação</b>: por que "sem pessoas" pode trazer pessoas, e o que escrever no lugar;</li>
+    <li><b>o banco de 20 prompts</b>: cada um na versão comum e na de fotógrafo, com a imagem que gerou no teste.</li>
+  </ul>
+  <p class="mut">O gerador não tem lente: as palavras puxam a imagem para a aparência que elas costumam ter. O resultado varia de um gerador para outro.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se faz imagem com IA e ela sai genérica</h2>
+  <div class="publicos">
+    <article class="pub"><img src="assets/quem-criador.jpg" alt="Criadora de conteúdo em casa monta posts no notebook com o celular na mão" loading="lazy" width="760" height="507">
+      <h3>Você cria conteúdo</h3>
+      <p>Post, capa, carrossel. A imagem sai bonita, mas igual à de todo mundo, e você não sabe o que mudar no pedido.</p>
+      <p class="usa">Usa: <b>a cola de câmera e luz e o banco</b></p></article>
+    <article class="pub"><img src="assets/quem-negocio.jpg" alt="Dono de confeitaria segura um bolo e confere a foto dele no tablet" loading="lazy" width="760" height="507">
+      <h3>Você tem um pequeno negócio</h3>
+      <p>Precisa de foto de produto para anúncio ou para a loja virtual e não tem estúdio. O pedido certo põe a luz e o fundo no lugar.</p>
+      <p class="usa">Usa: <b>os prompts de produto e de comida</b></p></article>
+    <article class="pub"><img src="assets/quem-video.jpg" alt="Pessoa edita um vídeo curto vertical no celular, sentada no sofá" loading="lazy" width="760" height="507">
+      <h3>Você faz vídeo curto</h3>
+      <p>Transforma imagem em vídeo e a cena muda, inventa coisa ou treme. O vídeo pede outra escrita: só o movimento.</p>
+      <p class="usa">Usa: <b>a cola de imagem para vídeo</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo"><img src="assets/banner-grade.jpg" alt="As partes do kit: a imagem genérica, plano e ângulo, lente e foco, luz e cor, imagem para vídeo e o antes e depois real" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Como funciona, em 5 passos</h2>
+  <p class="sub">A ideia cabe numa linha: diga o que a câmera vê, de onde vê e com que luz. Palavras de efeito, como "incrível", "premium" ou "cinematográfico", não dizem nada disso.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Escreva o pedido comum</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Escreve o que já escreveria ("foto de um pote de mel") e para que a imagem serve: anúncio, capa, post.</p></div>
+      <p class="porque"><span>Por quê</span>É o ponto de partida. O kit não troca a sua ideia, só dá direção a ela.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Passe pela cola de câmera e luz</h3></header>
+      <div class="quem"><span class="tag prog">A cola</span><p>Mostra, em português comum, cada opção de plano, ângulo, lente, foco, luz e cor, com um pedaço de prompt pronto.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Escolhe um item de cada bloco e monta na ordem: o que é, plano e ângulo, lente e foco, luz, paleta.</p></div>
+      <p class="porque"><span>Por quê</span>Quem não decide o plano e a luz deixa o gerador decidir, e ele escolhe o comum.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Limpe o pedido</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Troca "sem X" pelo que deve aparecer no lugar e põe o assunto na primeira frase.</p></div>
+      <p class="porque"><span>Por quê</span>O começo do prompt pesa mais, e a palavra negada às vezes aparece na imagem.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Gere, olhe e corrija uma coisa por vez</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>O seu gerador de imagem faz a foto.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Confere item por item o que obedeceu e muda uma coisa só na próxima tentativa.</p></div>
+      <p class="porque"><span>Por quê</span>Mudando tudo de uma vez, você não sabe o que funcionou.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>Se for vídeo, escreva só o movimento</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Usa a imagem aprovada e escreve o que se mexe e como, com a câmera no começo.</p></div>
+      <div class="quem"><span class="tag ia">A IA</span><p>O gerador de vídeo faz 2 ou 3 versões, e você escolhe a melhor.</p></div>
+      <p class="porque"><span>Por quê</span>A imagem já mostra a cena. Descrever tudo de novo faz o gerador inventar.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== AS 4 PARTES ========== -->
+<section id="kit"><div class="wrap">
+  <p class="kicker">As 4 partes</p>
+  <h2>Três colas e um banco de prompts testados</h2>
+  <p class="sub">As colas ensinam a escrever. O banco mostra prompts prontos, com a imagem que cada um gerou, para você copiar e trocar o assunto.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel" data-conf>
+          <div class="ctl"><span>Montando o prompt do pote de mel</span><button type="button" data-btn>Pausar</button></div>
+          <ul class="linhas conf">
+            <li><span class="ic" data-r="1">·</span><span><b>O que é:</b> <span class="dim">pote de vidro com mel e colher de madeira</span></span></li>
+            <li><span class="ic" data-r="2">·</span><span><b>Plano e ângulo:</b> <span class="dim">detalhe, câmera a uns 30 graus</span></span></li>
+            <li><span class="ic" data-r="3">·</span><span><b>Lente e foco:</b> <span class="dim">50 mm, f/2.8, só a frente em foco</span></span></li>
+            <li><span class="ic" data-r="4">·</span><span><b>Luz:</b> <span class="dim">contraluz de fim de tarde, uns 3500 K</span></span></li>
+            <li><span class="ic" data-r="5">·</span><span><b>Paleta:</b> <span class="dim">âmbar, marrom e preto</span></span></li>
+          </ul>
+          <p class="placar" data-placar aria-live="off"></p>
+          <p class="legenda">A ordem do kit, aplicada ao par 2 do antes e depois.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 1</p>
+        <h3>A cola de câmera e luz</h3>
+        <p class="bom">Para saber o que pedir, termo por termo.</p>
+        <p>Planos, ângulos, lentes em milímetros, abertura, velocidade, temperatura da luz em Kelvin (o número que diz se a luz é quente ou fria), horários de luz, esquemas de luz e paletas. Cada termo vem com o que quer dizer em português comum e um pedaço de prompt para copiar.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o cardápio com foto. Você não precisa saber cozinhar para apontar o prato certo: basta saber o nome do que quer.</p>
+        <ul class="chips"><li>planos e ângulos</li><li>lente e foco</li><li>luz e Kelvin</li><li>paletas</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <ul class="linhas">
+            <li class="bad"><span class="ic">✗</span><span><b>Fraco:</b> <span class="dim">Uma mulher de cabelo preto num café com luz quente e plantas no fundo, ela é bonita e sorri.</span></span></li>
+            <li><span class="ic">✓</span><span><b>Forte:</b> <span class="dim">Câmera parada. A mulher levanta a xícara devagar e sorri para o lado.</span></span></li>
+          </ul>
+          <p class="legenda">Exemplo da cola: a imagem já mostra o café; o prompt diz só o que se mexe.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 2</p>
+        <h3>A cola de imagem para vídeo</h3>
+        <p class="bom">Para a cena não mudar quando a imagem vira vídeo.</p>
+        <p>Cinco regras: descreva só o movimento, ponha a câmera no começo, reforce o que já existe na imagem, use verbos precisos ("sobe", "gira para a esquerda", não "ganha vida") e gere 2 ou 3 vezes. E os movimentos de câmera em língua de gente: aproximar, afastar, girar, inclinar, andar de lado.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o diretor no set. O cenário já está montado; ele só diz "agora você levanta a xícara, devagar".</p>
+        <ul class="chips"><li>5 regras</li><li>movimentos de câmera</li><li>um movimento por clipe</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <ul class="linhas">
+            <li><span class="ic">✗</span><span class="dim">praia sem pessoas</span></li>
+            <li><span class="ic">✓</span><span>praia vazia ao amanhecer, areia lisa e intocada</span></li>
+            <li><span class="ic">✗</span><span class="dim">sem fundo bagunçado</span></li>
+            <li><span class="ic">✓</span><span>fundo liso cinza-claro</span></li>
+            <li><span class="ic">✗</span><span class="dim">não deixe a imagem escura</span></li>
+            <li><span class="ic">✓</span><span>cena clara e bem iluminada, luz do dia</span></li>
+          </ul>
+          <p class="legenda">3 dos 10 pares errado → certo da cola.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 3</p>
+        <h3>A cola sem negação</h3>
+        <p class="bom">Para pedir o que você quer ver, não o que você não quer.</p>
+        <p>Quando você escreve "sem pessoas", a palavra "pessoas" entra no pedido, e muitas vezes elas aparecem. A cola traz duas regras (troque a negação pelo que deve aparecer; o mais importante vem primeiro), 10 pares de errado e certo e uma conferência de 10 segundos.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> "não pense num elefante". Pronto: você já pensou.</p>
+        <ul class="chips"><li>2 regras</li><li>10 pares</li><li>conferência rápida</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <div class="mini">
+            <img src="assets/banco-C3.jpg" alt="Copo de suco gelado sobre mármore, fundo azul, luz dura" loading="lazy" width="640" height="427">
+            <img src="assets/banco-X2.jpg" alt="Ciclista nítido com o fundo em rastro de movimento" loading="lazy" width="640" height="427">
+            <img src="assets/banco-R4.jpg" alt="Retrato de homem em contraluz dourado entre árvores" loading="lazy" width="640" height="427">
+            <img src="assets/banco-A3.jpg" alt="Camadas de serra com névoa e sol baixo" loading="lazy" width="640" height="427">
+          </div>
+          <p class="legenda">Versões de fotógrafo do banco: bebida, ciclista, retrato em contraluz, montanha.</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 4</p>
+        <h3>O banco de 20 prompts</h3>
+        <p class="bom">Para partir de um modelo, não da página em branco.</p>
+        <p>Retrato, produto, comida, ambiente e ação, quatro de cada. Cada prompt vem na versão comum e na de fotógrafo, com a miniatura que cada uma gerou e uma linha dizendo o que obedeceu e o que não obedeceu. Você copia, troca o assunto e ajusta.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> a receita que alguém já testou. Você troca o recheio, mas o ponto do forno já vem anotado.</p>
+        <ul class="chips"><li>20 prompts</li><li>2 versões cada</li><li>38 miniaturas</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Câmera e luz</th><th>Imagem para vídeo</th><th>Sem negação</th><th>Banco</th></tr></thead>
+    <tbody>
+      <tr><th>Faz o quê</th><td>dá o nome de cada escolha do fotógrafo</td><td>ensina a pedir só o movimento</td><td>troca o "sem" pelo que deve aparecer</td><td>dá 20 prompts prontos para adaptar</td></tr>
+      <tr><th>Quando usar</th><td>ao escrever qualquer imagem</td><td>ao transformar imagem em vídeo</td><td>antes de gerar, para limpar o pedido</td><td>quando não sabe por onde começar</td></tr>
+      <tr><th>Tem</th><td>planos, ângulos, lentes, luz, paletas</td><td>5 regras e os movimentos de câmera</td><td>2 regras e 10 pares</td><td>5 temas, 4 prompts cada</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Três perguntas antes de começar</h2>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>1</span>O gerador obedece a lente e o Kelvin de verdade?</h3>
+    <p class="sub">Não como uma câmera. O gerador de imagem não tem lente nem fotômetro. Quando você escreve "lente 85 mm" ou "5000 K", ele não calcula nada: ele puxa a imagem para a aparência que essas palavras costumam ter nas fotos que já viu. Por isso o resultado varia de um gerador para outro, e alguns detalhes são atendidos só em parte.</p>
+    <figure class="largo m"><img src="assets/retrato-fotografo.jpg" alt="Retrato de mulher sorrindo no escritório, fundo desfocado, luz de janela" loading="lazy" width="760" height="507">
+      <figcaption>No teste, este retrato pediu o esquema Rembrandt (um triângulo de luz na bochecha do lado da sombra). O triângulo não aparece com clareza; a luz ficou mais de frente.</figcaption></figure>
+    <p class="analogia"><b>Como no dia a dia:</b> pedir ao pintor "um azul de céu de inverno". Ele não mede a cor, mas sabe o que você quer dizer e chega perto.</p>
+  </div>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>2</span>Por que não escrever "cinematográfico" ou "ultra detalhado"?</h3>
+    <p class="sub">Porque essas palavras não dizem o que a câmera vê, de onde vê nem com que luz. Elas soam bem e deixam a decisão com o gerador. O kit troca o adjetivo pela escolha concreta.</p>
+    <div class="duas">
+      <div class="bloco"><h3>Palavra de efeito</h3><p class="mut">"Foto incrível e premium de um pote de mel, cinematográfica, ultra detalhada."</p></div>
+      <div class="bloco"><h3>Escolha de fotógrafo</h3><p class="mut">"Plano de detalhe, câmera a uns 30 graus, lente 50 mm, contraluz de fim de tarde atravessando o mel, fundo escuro."</p></div>
+    </div>
+  </div>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>3</span>Se o mesmo prompt muda a cada vez, para que serve?</h3>
+    <p class="sub">Ele não repete a mesma imagem. O que o prompt de fotógrafo faz é dizer ao gerador o plano, a luz e a cor que você quer, em vez de deixar que ele escolha. Por isso o kit manda gerar, olhar e corrigir uma coisa por vez, e no vídeo gerar 2 ou 3 versões e escolher.</p>
+    <p class="analogia"><b>Como no dia a dia:</b> a mesma receita nunca sai igual duas vezes, mas é ela que diz que o bolo é de cenoura, e não de chocolate.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE COMEÇAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de começar</p>
+  <h2>O que você precisa ter, e o que o kit não promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Um gerador de imagem.</strong><span>O que você já usa. O teste do kit foi feito no gerador de imagem do Codex, pela assinatura.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Para vídeo, um gerador que transforme imagem em vídeo.</strong><span>Só se você for fazer vídeo.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Um assistente de IA, se quiser ajuda para escrever.</strong><span>ChatGPT, Claude ou outro, para o pedido pronto abaixo.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O kit não promete</h3>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Simular uma lente de verdade.</strong><span>As palavras puxam a aparência; não são óptica.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>O mesmo resultado em todo gerador.</strong><span>Cada um lê lente, abertura e Kelvin do seu jeito.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>A mesma imagem a cada vez.</strong><span>O mesmo prompt muda a cada geração.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Escolher por você.</strong><span>O kit dá a linguagem e o método; o gosto e a escolha final são seus.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar, cole este pedido na sua IA</h2>
+  <ol class="tres">
+    <li><p>Abra a IA que você usa para escrever: ChatGPT, Claude, Gemini, ou o <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> e o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a>.</p></li>
+    <li><p>Cole o pedido e diga a imagem que você quer e para que ela serve. A IA faz até 3 perguntas e escreve as duas versões do prompt.</p></li>
+    <li><p>Leve a versão de fotógrafo para o seu gerador, olhe o resultado e peça à IA para mudar uma coisa por vez.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você só copia e cola.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia o kit https://github.com/inematds/kit-prompt-fotografo: o README, as colas cola/camera-e-luz.md, cola/sem-negacao.md e cola/imagem-para-video.md, e o banco prompts/banco.md. Vou dizer a imagem que eu quero e para que ela serve. Antes de escrever, me faça no máximo 3 perguntas curtas. Depois escreva duas versões do prompt: a comum e a de fotógrafo, na ordem do kit (o que é, plano e ângulo, lente e foco, luz, paleta), com o assunto na primeira frase e sem negação. Explique cada escolha em português simples. Se eu disser que a imagem vai virar vídeo, escreva também o prompt de movimento, seguindo a cola de imagem para vídeo. Não gere imagem nem mude nenhum arquivo sem o meu sim.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <p class="mut nota-ia">Se a sua IA não consegue abrir links, abra as colas pelos links abaixo, copie o texto e cole junto com o pedido.</p>
+
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só usar, sem instalar nada?</h3><p class="mut">Não há nada para instalar: as colas abrem direto no navegador. <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/camera-e-luz.md" target="_blank" rel="noopener">Câmera e luz</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/imagem-para-video.md" target="_blank" rel="noopener">Imagem para vídeo</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/sem-negacao.md" target="_blank" rel="noopener">Sem negação</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/prompts/banco.md" target="_blank" rel="noopener">Banco de 20 prompts</a>.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é uma pasta com textos e imagens. Está no repositório <a href="https://github.com/inematds/kit-prompt-fotografo" target="_blank" rel="noopener">github.com/inematds/kit-prompt-fotografo</a>.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">O processo completo, passo a passo, e o script que refaz o teste de antes e depois estão no <a href="https://github.com/inematds/kit-prompt-fotografo#readme" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeo</p>
+  <h2>Entenda em poucos minutos</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="video-pendente">Vídeo explicativo em produção</p>
+</div></section>
+
+<!-- ========== ANTES E DEPOIS (MEDIDO) ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Antes e depois</p>
+  <h2>Mesmo gerador, mesmo assunto. Muda só o prompt.</h2>
+  <p class="sub">Em 07/12/2026 geramos 3 pares no gerador de imagem do Codex (o image_gen, pela assinatura), no mesmo formato horizontal, <strong>1 tentativa por prompt, a primeira imagem</strong>, sem escolher a melhor. À esquerda o pedido comum; à direita o de fotógrafo. Contamos também o que o gerador não obedeceu.</p>
+
+  <article class="par">
+    <h3 class="par-tit"><span>1</span>Retrato</h3>
+    <div class="par-imgs">
+      <figure><img src="assets/retrato-comum.jpg" alt="Prompt comum: mulher sorrindo em plano médio, escritório nítido atrás, luz de teto branca" loading="lazy" width="760" height="507"><figcaption>Comum</figcaption></figure>
+      <figure><img src="assets/retrato-fotografo.jpg" alt="Prompt de fotógrafo: mulher do peito para cima, fundo desfocado, luz de janela pela esquerda" loading="lazy" width="760" height="507"><figcaption class="f">De fotógrafo</figcaption></figure>
+    </div>
+    <div class="par-prompts">
+      <p><b>Comum:</b> <code>Foto de uma mulher sorrindo no escritório.</code></p>
+      <p><b>De fotógrafo:</b> <code>Retrato em primeiro plano de uma mulher de uns 40 anos sorrindo, sentada à mesa de um escritório pequeno. Câmera na altura dos olhos, lente 85 mm, abertura f/1.8, fundo bem desfocado. Luz suave de janela vindo da esquerda, esquema Rembrandt com um pequeno triângulo de luz na bochecha do lado da sombra. Luz do dia em torno de 5000 K. Paleta de cinza, bege e azul suave.</code></p>
+    </div>
+    <div class="duas">
+      <div class="bloco"><h3>O que mudou</h3><p class="mut">O comum saiu em plano médio, com o escritório nítido atrás e luz de teto branca. O de fotógrafo veio mais perto, do peito para cima, com o fundo bem desfocado, luz de janela pela esquerda e as cores pedidas.</p></div>
+      <div class="bloco nao"><h3>O que não obedeceu</h3><p class="mut">O triângulo de luz do esquema Rembrandt não aparece com clareza; a luz ficou mais de frente. A mão no queixo não foi pedida: o gerador acrescentou.</p></div>
+    </div>
+  </article>
+
+  <article class="par">
+    <h3 class="par-tit"><span>2</span>Produto</h3>
+    <div class="par-imgs">
+      <figure><img src="assets/produto-comum.jpg" alt="Prompt comum: pote de mel numa mesa de casa com pano, vaso e cadeira" loading="lazy" width="760" height="507"><figcaption>Comum</figcaption></figure>
+      <figure><img src="assets/produto-fotografo.jpg" alt="Prompt de fotógrafo: pote de mel em contraluz sobre madeira escura, fundo escuro, colher de madeira" loading="lazy" width="760" height="507"><figcaption class="f">De fotógrafo</figcaption></figure>
+    </div>
+    <div class="par-prompts">
+      <p><b>Comum:</b> <code>Foto de um pote de mel na mesa.</code></p>
+      <p><b>De fotógrafo:</b> <code>Plano de detalhe de um pote de vidro com mel e uma colher de madeira sobre uma mesa de madeira escura. Câmera um pouco acima, a uns 30 graus. Lente 50 mm, abertura f/2.8, só a frente do pote em foco. Contraluz de fim de tarde atrás do pote: a luz atravessa o mel e acende a cor âmbar, com um recorte de luz na borda do vidro. Luz quente, uns 3500 K. Fundo escuro e limpo. Paleta âmbar, marrom e preto.</code></p>
+    </div>
+    <div class="duas">
+      <div class="bloco"><h3>O que mudou</h3><p class="mut">O comum é uma foto de mesa de casa, com pano, vaso e cadeira competindo com o pote, e o gerador inventou um rótulo escrito "Mel". O de fotógrafo tem a luz atravessando o mel, o recorte de luz na borda do vidro, o fundo escuro e a colher pedida.</p></div>
+      <div class="bloco nao"><h3>O que não obedeceu bem</h3><p class="mut">A colher, que está mais longe, ainda aparece quase nítida: o "só a frente em foco" ficou suave.</p></div>
+    </div>
+  </article>
+
+  <article class="par">
+    <h3 class="par-tit"><span>3</span>Ambiente</h3>
+    <div class="par-imgs">
+      <figure><img src="assets/ambiente-comum.jpg" alt="Prompt comum: avenida à noite com poste de luz branca e carros" loading="lazy" width="760" height="507"><figcaption>Comum</figcaption></figure>
+      <figure><img src="assets/ambiente-fotografo.jpg" alt="Prompt de fotógrafo: rua de paralelepípedos molhada na hora azul, janelas com luz laranja, câmera baixa" loading="lazy" width="760" height="507"><figcaption class="f">De fotógrafo</figcaption></figure>
+    </div>
+    <div class="par-prompts">
+      <p><b>Comum:</b> <code>Foto de uma rua de cidade à noite.</code></p>
+      <p><b>De fotógrafo:</b> <code>Plano geral de uma rua estreita de paralelepípedos com sobrados antigos, na hora azul, logo depois do pôr do sol. Câmera baixa, contra-plongée leve, lente 24 mm, tudo em foco de perto a longe. Céu azul profundo, uns 9000 K, e janelas e postes com luz quente de 2700 K. Chão molhado refletindo as luzes. Uma pessoa caminhando ao longe, com rastro leve de movimento, velocidade de 1/15 s.</code></p>
+    </div>
+    <div class="duas">
+      <div class="bloco"><h3>O que mudou</h3><p class="mut">O comum é uma avenida de noite com poste branco e carros, sem ponto de interesse. O de fotógrafo tem o céu azul da hora azul contra as janelas laranja, o chão molhado refletindo, a câmera baixa e a rua em perspectiva longa de lente grande-angular.</p></div>
+      <div class="bloco nao"><h3>O que não obedeceu bem</h3><p class="mut">O rastro da pessoa ao longe é leve, quase imperceptível. A igreja no fim da rua não foi pedida.</p></div>
+    </div>
+  </article>
+
+  <div class="numeros">
+    <div class="numero"><b>3 de 3</b><span>pares mudaram de forma visível o plano, o foco, a direção da luz e a cor.</span></div>
+    <div class="numero"><b>1</b><span>tentativa por prompt: a primeira imagem, sem escolher a melhor. De 49 a 74 segundos cada.</span></div>
+    <div class="numero"><b>20</b><span>prompts do banco testados do mesmo jeito, 38 miniaturas no kit (2 ficaram fora por lembrar marcas de terceiros).</span></div>
+  </div>
+  <ul class="medido-lista mut">
+    <li>O prompt comum não saiu "feio": saiu sem decisão. Quem decidiu o plano, a luz e o fundo foi o gerador.</li>
+    <li>O caso não mostra que todo gerador obedece igual. São 3 pares, 1 tentativa cada: é um exemplo, não uma estatística.</li>
+  </ul>
+  <p class="sub">Os prompts, a data, o gerador e as imagens em tamanho grande estão no <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/exemplos/README.md" target="_blank" rel="noopener">caso medido do kit</a>.</p>
+</div></section>
+
+<!-- ========== CURSOS E KITS RELACIONADOS ========== -->
+<section id="relacionados"><div class="wrap">
+  <p class="kicker">Cursos e kits relacionados</p>
+  <h2>Para ir mais fundo, de graça</h2>
+  <div class="rel">
+    <a href="https://inematds.github.io/curso-prompting-imagem/" target="_blank" rel="noopener"><span class="tipo">Curso</span><b>Prompting de Imagem</b><span class="d">Pense como diretor de fotografia. Aulas 4, 5 e 6: plano, luz e quadro.</span></a>
+    <a href="https://inematds.github.io/kit-apareca-nas-ias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Apareça no Google e no ChatGPT</b><span class="d">O seu site fácil de achar e de ler pelas IAs.</span></a>
+    <a href="https://inematds.github.io/kit-quanto-cobrar/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Kit Quanto Cobrar</b><span class="d">Kit grátis do INEMA.</span></a>
+    <a href="https://inematds.github.io/desafio-30-dias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Desafio 30 Dias</b><span class="d">Kit grátis do INEMA.</span></a>
+    <a href="https://inematds.github.io/kit-sem-aparecer/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Kit Sem Aparecer</b><span class="d">Kit grátis do INEMA.</span></a>
+  </div>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso ter câmera ou saber fotografia?</summary><p>Não. A cola explica cada termo em português comum e já traz o pedaço de prompt pronto. Se você sabe escrever um pedido, consegue usar.</p></details>
+    <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto (licença MIT). O gerador de imagem e a IA que você usar seguem o plano que você já tem.</p></details>
+    <details><summary>Funciona em qual gerador de imagem?</summary><p>As colas são texto e servem em qualquer gerador que aceite prompt escrito. O teste foi feito no gerador de imagem do Codex. Em outro gerador o resultado vai ser outro: nem todo modelo obedece lente, abertura ou Kelvin do mesmo jeito.</p></details>
+    <details><summary>O que é Kelvin, f/1.8 e 85 mm?</summary><p>Kelvin (K) diz se a luz é quente, como a de vela, ou fria, como a do céu nublado. O "f/" é a abertura: número baixo deixa o fundo bem desfocado. Os milímetros da lente dizem quanto cabe no quadro: 24 mm mostra muito, 85 mm aproxima e é a lente de retrato. A cola explica todos.</p></details>
+    <details><summary>E se o gerador não obedecer?</summary><p>Mude uma coisa por vez e gere de novo. Alguns detalhes são atendidos só em parte, como mostram os pares de antes e depois. O kit dá a direção; a última palavra é do gerador.</p></details>
+    <details><summary>Serve para vídeo?</summary><p>Sim. Crie a imagem com a cola de câmera e luz e depois use a cola de imagem para vídeo: descreva só o movimento, com a câmera no começo, e gere 2 ou 3 versões.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Na sua próxima imagem, quem decide a luz: você ou o gerador?</h2>
+  <p>Comece hoje com o kit, grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Prompt de fotógrafo · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/kit-prompt-fotografo" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  var K='kit-prompt-fotografo-theme', b=document.body, t=document.getElementById('tema');
+  var L={claro:'Tema claro',escuro:'Tema escuro',copiado:'Copiado',aviso:'Pedido copiado.',sel:'Selecione o texto e copie',pausar:'Pausar',repetir:'Repetir',pronto:'Prompt pronto: o que é, plano e ângulo, lente e foco, luz, paleta.'};
+  function rot(){ t.textContent = b.classList.contains('light') ? L.escuro : L.claro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=L.copiado; av.textContent=L.aviso; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=L.sel; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+
+  /* montagem animada do prompt: um loop rAF, pausado fora da tela; movimento reduzido = estado final parado */
+  var el=document.querySelector('[data-conf]'); if(!el) return;
+  var lis=[].slice.call(el.querySelectorAll('.conf li')), pl=el.querySelector('[data-placar]'), btn=el.querySelector('[data-btn]');
+  var PASSO=900, FIM=2800, total=lis.length*PASSO+FIM, tt=0, vis=false, play=true, rodando=false, ult=0;
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function desenha(t){
+    var n=Math.min(lis.length, Math.floor(t/PASSO));
+    lis.forEach(function(li,i){ var ic=li.querySelector('.ic');
+      if(i<n){ li.classList.add('vis'); ic.textContent=ic.getAttribute('data-r'); }
+      else{ li.classList.remove('vis'); ic.textContent='·'; } });
+    pl.textContent = n>=lis.length ? L.pronto : '';
+  }
+  btn.addEventListener('click',function(){
+    if(reduz){ desenha(total); return; }
+    play=!play; btn.textContent=play?L.pausar:L.repetir; if(play&&tt>=lis.length*PASSO) tt=0; kick();
+  });
+  if(reduz){ play=false; btn.textContent=L.repetir; desenha(total); return; }
+  function kick(){ if(!rodando&&vis&&play){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ if(!vis||!play){ rodando=false; return; } tt+=Math.min(64,now-ult); ult=now; if(tt>=total) tt=0; desenha(tt); requestAnimationFrame(loop); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting; kick(); },{threshold:.15}).observe(el); } else { vis=true; kick(); }
+  desenha(0);
+})();
+</script>
+</body>
+</html>

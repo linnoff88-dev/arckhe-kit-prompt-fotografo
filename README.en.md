@@ -1,12 +1,18 @@
 # Photographer Prompt Kit
 
+[![Photographer Prompt Kit](guia/assets/banner-en.jpg)](https://inematds.github.io/kit-prompt-fotografo/guia/en/)
+
 **Ask for the image the way a photographer does: the shot, the angle, the lens, the light and the color. That's what makes AI images and video stop looking "AI-made" and start looking like professional photography.** A free INEMA kit for content creators who aren't photographers: a pocket cheat sheet for camera and light in plain language, a cheat sheet for turning images into video, one for writing without negation, 20 prompts in two versions and 3 real before-and-after pairs.
 
 🎬 Video: <!-- VIDEO -->
 
-📖 Guide: https://inematds.github.io/kit-prompt-fotografo/guia/
+📖 Guide: https://inematds.github.io/kit-prompt-fotografo/guia/en/
 
 [🇧🇷 Português](README.md) · 🇺🇸 English · [🇪🇸 Español](README.es.md)
+
+## What it is
+
+You want your AI images and videos to look like a professional's photos, not "AI stuff." This free INEMA kit gives you the language photographers use (shot, angle, lens, light, and color), explained in plain language (the kit files are in Portuguese), with a ready-to-use prompt snippet for each term. It includes three cheat sheets (camera and light, image to video, no negation) and a bank of 20 tested prompts, each in a regular version and a photographer's version. You don't need a camera or any photography knowledge: all you need is the image generator you already use.
 
 ![Same generator, same subject: basic prompt on the left, photographer prompt on the right](exemplos/produto-antes-depois.jpg)
 

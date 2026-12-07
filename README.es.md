@@ -1,12 +1,18 @@
 # Kit Prompt de Fotógrafo
 
-**Pide la imagen como la pide un fotógrafo: el plano, el ángulo, el lente, la luz y el color. Eso es lo que hace que la imagen y el video de IA dejen de parecer "de IA" y empiecen a parecer foto de profesional.** Kit gratuito de INEMA para quien crea contenido y no es fotógrafo: una chuleta de bolsillo de cámara y luz en español sencillo, una chuleta para convertir imagen en video, una para escribir sin negaciones, 20 prompts en dos versiones y 3 pares de antes y después generados de verdad.
+[![Kit Prompt de Fotógrafo](guia/assets/banner-es.jpg)](https://inematds.github.io/kit-prompt-fotografo/guia/es/)
+
+**Pide la imagen como la pide un fotógrafo: el plano, el ángulo, el lente, la luz y el color. Eso es lo que hace que la imagen y el video de IA dejen de parecer "de IA" y empiecen a parecer foto de profesional.** Kit gratuito de INEMA para quien crea contenido y no es fotógrafo: una chuleta de bolsillo de cámara y luz en lenguaje sencillo (en portugués), una chuleta para convertir imagen en video, una para escribir sin negaciones, 20 prompts en dos versiones y 3 pares de antes y después generados de verdad.
 
 🎬 Video: <!-- VIDEO -->
 
-📖 Guía: https://inematds.github.io/kit-prompt-fotografo/guia/
+📖 Guía: https://inematds.github.io/kit-prompt-fotografo/guia/es/
 
 [🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · 🇪🇸 Español
+
+## Qué es
+
+Quieres que tus imágenes y videos de IA parezcan fotos de profesional, no "cosa de IA". Este kit gratuito de INEMA te da el lenguaje que usa el fotógrafo (el plano, el ángulo, el lente, la luz y el color), explicado en lenguaje sencillo (los archivos del kit están en portugués), con un fragmento de prompt listo para cada término. Incluye tres guías rápidas (cámara y luz, imagen a video, sin negación) y un banco de 20 prompts probados, cada uno en versión común y en versión de fotógrafo. No necesitas cámara ni saber de fotografía: basta con el generador de imágenes que ya usas.
 
 ![Mismo generador, mismo tema: prompt común a la izquierda, prompt de fotógrafo a la derecha](exemplos/produto-antes-depois.jpg)
 
@@ -18,7 +24,7 @@ Para quien hace publicaciones, anuncios, portadas, videos cortos o páginas de p
 
 | Archivo | Para qué sirve |
 |---|---|
-| [`cola/camera-e-luz.md`](cola/camera-e-luz.md) | la chuleta de bolsillo: planos, ángulos, lentes en mm, apertura, velocidad, Kelvin, horarios de luz, esquemas de iluminación y paletas, cada término en español sencillo y con un fragmento de prompt |
+| [`cola/camera-e-luz.md`](cola/camera-e-luz.md) | la chuleta de bolsillo: planos, ángulos, lentes en mm, apertura, velocidad, Kelvin, horarios de luz, esquemas de iluminación y paletas, cada término en lenguaje sencillo y con un fragmento de prompt |
 | [`cola/imagem-para-video.md`](cola/imagem-para-video.md) | cómo pedir movimiento al convertir imagen en video: solo el movimiento, la cámara primero, verbos precisos, generar 2 a 3 veces |
 | [`cola/sem-negacao.md`](cola/sem-negacao.md) | por qué "sin personas" puede traer personas, lo más importante primero y 10 pares incorrecto → correcto |
 | [`prompts/banco.md`](prompts/banco.md) | 20 prompts (retrato, producto, comida, ambiente, acción), cada uno en la versión común y en la de fotógrafo, con la imagen que generó cada uno en la prueba |

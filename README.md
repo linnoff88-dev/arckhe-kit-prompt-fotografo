@@ -1,5 +1,7 @@
 # Kit Prompt de Fotógrafo
 
+[![Kit Prompt de Fotógrafo](guia/assets/banner.jpg)](https://inematds.github.io/kit-prompt-fotografo/guia/)
+
 **Peça a imagem como um fotógrafo pede: o plano, o ângulo, a lente, a luz e a cor. É isso que faz a imagem e o vídeo de IA pararem de parecer "de IA" e passarem a parecer foto de profissional.** Kit grátis do INEMA para quem cria conteúdo e não é fotógrafo: uma cola de bolso de câmera e luz em português comum, uma cola para transformar imagem em vídeo, uma para escrever sem negação, 20 prompts em duas versões e 3 pares antes e depois gerados de verdade.
 
 🎬 Vídeo: <!-- VIDEO -->
@@ -7,6 +9,10 @@
 📖 Guia: https://inematds.github.io/kit-prompt-fotografo/guia/
 
 🇧🇷 Português · [🇺🇸 English](README.en.md) · [🇪🇸 Español](README.es.md)
+
+## O que é
+
+Você quer que a sua imagem e o seu vídeo de IA pareçam foto de profissional, não "coisa de IA". Este kit gratuito do INEMA dá a linguagem que o fotógrafo usa (o plano, o ângulo, a lente, a luz e a cor), explicada em português comum, com um pedaço de prompt pronto para cada termo. Traz três colas (câmera e luz, imagem para vídeo, sem negação) e um banco de 20 prompts testados, cada um na versão comum e na de fotógrafo. Não precisa de câmera nem saber fotografia: basta o gerador de imagem que você já usa.
 
 ![Mesmo gerador, mesmo assunto: prompt comum à esquerda, prompt de fotógrafo à direita](exemplos/produto-antes-depois.jpg)
 
