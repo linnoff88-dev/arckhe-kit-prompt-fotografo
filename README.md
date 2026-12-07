@@ -21,7 +21,7 @@ Para quem faz post, anúncio, capa, vídeo curto ou página de produto com IA e 
 | [`cola/camera-e-luz.md`](cola/camera-e-luz.md) | a cola de bolso: planos, ângulos, lentes em mm, abertura, velocidade, Kelvin, horários de luz, esquemas de luz e paletas, cada termo em português comum e com um pedaço de prompt |
 | [`cola/imagem-para-video.md`](cola/imagem-para-video.md) | como pedir movimento ao transformar imagem em vídeo: só o movimento, câmera primeiro, verbos precisos, gerar 2 a 3 vezes |
 | [`cola/sem-negacao.md`](cola/sem-negacao.md) | por que "sem pessoas" pode trazer pessoas, o mais importante primeiro e 10 pares errado → certo |
-| [`prompts/banco.md`](prompts/banco.md) | 20 prompts (retrato, produto, comida, ambiente, ação), cada um na versão comum e na de fotógrafo, com a imagem que cada um gerou |
+| [`prompts/banco.md`](prompts/banco.md) | 20 prompts (retrato, produto, comida, ambiente, ação), cada um na versão comum e na de fotógrafo, com a imagem que cada um gerou no teste |
 | [`exemplos/`](exemplos/README.md) | o caso medido: 3 pares antes e depois, com prompts, data, gerador e o que obedeceu e o que não obedeceu |
 | [`ferramentas/gerar_exemplos.py`](ferramentas/gerar_exemplos.py) | o script que gerou os exemplos pelo Codex (assinatura), para você refazer o teste |
 

@@ -2,7 +2,7 @@
 
 Cada prompt tem duas versões: a **comum**, que quase todo mundo escreve, e a **de fotógrafo**, com plano, ângulo, lente, luz e cor. Copie, troque o assunto pelo seu e ajuste.
 
-**Como foram testados.** Em 07/12/2026 as 40 versões (20 comuns e 20 de fotógrafo) foram geradas no Codex `image_gen`, pela assinatura, formato 3:2, **1 tentativa cada, a primeira imagem**, sem escolher a melhor. As miniaturas estão em [`testes/`](testes/) e a coluna "O que obedeceu" diz o que se viu na imagem. Em outro gerador, o resultado vai ser outro: nem todo modelo obedece lente, abertura ou Kelvin do mesmo jeito.
+**Como foram testados.** Em 07/12/2026 as 40 versões (20 comuns e 20 de fotógrafo) foram geradas no Codex `image_gen`, pela assinatura, formato 3:2, **1 tentativa cada, a primeira imagem**, sem escolher a melhor. As miniaturas estão em [`testes/`](testes/) (38 de 40: duas versões comuns ficaram fora por lembrarem marcas de terceiros, veja P2 e P3) e a coluna "O que obedeceu" diz o que se viu na imagem. Em outro gerador, o resultado vai ser outro: nem todo modelo obedece lente, abertura ou Kelvin do mesmo jeito.
 
 Os pares R1, P1 e A1 são o caso medido do kit, em tamanho grande: [`../exemplos/README.md`](../exemplos/README.md).
 
@@ -104,9 +104,9 @@ Um tênis branco de corrida, inteiro no quadro, apoiado num bloco de concreto. C
 
 | Comum | De fotógrafo |
 |---|---|
-| ![comum](testes/P2-comum.jpg) | ![de fotógrafo](testes/P2-fotografo.jpg) |
+| (imagem fora do kit: veja a nota) | ![de fotógrafo](testes/P2-fotografo.jpg) |
 
-**O que obedeceu:** Fundo azul-claro, bloco de concreto, cadarço laranja. A sombra de luz dura no concreto ficou fraca.
+**O que obedeceu:** Fundo azul-claro, bloco de concreto, cadarço laranja. A sombra de luz dura no concreto ficou fraca. A versão comum ("Foto de um tênis branco.") saiu muito parecida com um modelo famoso de uma marca de terceiro; por cuidado, essa imagem não está no kit.
 
 ### P3 · Frasco de perfume
 

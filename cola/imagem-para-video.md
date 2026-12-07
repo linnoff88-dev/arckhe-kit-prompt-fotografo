@@ -25,11 +25,11 @@ Um movimento por clipe, num sentido só, com número. Aproximar e depois afastar
 | Câmera parada | nada se mexe na câmera, só a cena | `Câmera parada.` |
 | Aproximar (push in) | a câmera chega mais perto | `Câmera se aproxima devagar, 10% em 5 segundos.` |
 | Afastar (pull back) | a câmera se afasta e mostra mais do lugar | `Câmera se afasta devagar e revela a sala inteira, em 6 segundos.` |
-| Panorâmica (pan) | a câmera gira para o lado, no lugar | `Câmera gira devagar da esquerda para a direita, acompanhando a rua.` |
+| Panorâmica (pan) | a câmera gira para o lado, no lugar | `Câmera gira devagar da esquerda para a direita, acompanhando a rua, em 6 segundos.` |
 | Inclinar (tilt) | a câmera olha para cima ou para baixo | `Câmera inclina de baixo para cima, dos pés até o rosto, em 4 segundos.` |
 | Travelling lateral | a câmera anda de lado, paralela à cena | `Câmera desliza para a direita ao lado da mesa, em 5 segundos.` |
 | Órbita | a câmera dá a volta no assunto | `Câmera dá meia volta em torno do produto, da frente para o lado, em 6 segundos.` |
-| Acompanhar | a câmera segue quem anda | `Câmera acompanha a ciclista pela lateral, mesma velocidade.` |
+| Acompanhar | a câmera segue quem anda | `Câmera acompanha a ciclista pela lateral, mesma velocidade, por 5 segundos.` |
 
 ## Modelo de prompt
 

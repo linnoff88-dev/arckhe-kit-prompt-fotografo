@@ -21,7 +21,7 @@ For anyone who makes posts, ads, covers, short videos or product pages with AI a
 | [`cola/camera-e-luz.md`](cola/camera-e-luz.md) | the pocket cheat sheet: shots, angles, lenses in mm, aperture, shutter speed, Kelvin, times of day for light, lighting setups and palettes, each term in plain language with a prompt snippet |
 | [`cola/imagem-para-video.md`](cola/imagem-para-video.md) | how to ask for motion when turning an image into video: only the motion, camera first, precise verbs, generate 2 to 3 times |
 | [`cola/sem-negacao.md`](cola/sem-negacao.md) | why "no people" can bring in people, the most important thing first, and 10 wrong → right pairs |
-| [`prompts/banco.md`](prompts/banco.md) | 20 prompts (portrait, product, food, setting, action), each in a basic and a photographer version, with the image each one generated |
+| [`prompts/banco.md`](prompts/banco.md) | 20 prompts (portrait, product, food, setting, action), each in a basic and a photographer version, with the image each one generated in the test |
 | [`exemplos/`](exemplos/README.md) | the measured case: 3 before-and-after pairs, with prompts, date, generator, and what was followed and what wasn't |
 | [`ferramentas/gerar_exemplos.py`](ferramentas/gerar_exemplos.py) | the script that generated the examples through Codex (subscription), so you can rerun the test |
 

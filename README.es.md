@@ -21,7 +21,7 @@ Para quien hace publicaciones, anuncios, portadas, videos cortos o páginas de p
 | [`cola/camera-e-luz.md`](cola/camera-e-luz.md) | la chuleta de bolsillo: planos, ángulos, lentes en mm, apertura, velocidad, Kelvin, horarios de luz, esquemas de iluminación y paletas, cada término en español sencillo y con un fragmento de prompt |
 | [`cola/imagem-para-video.md`](cola/imagem-para-video.md) | cómo pedir movimiento al convertir imagen en video: solo el movimiento, la cámara primero, verbos precisos, generar 2 a 3 veces |
 | [`cola/sem-negacao.md`](cola/sem-negacao.md) | por qué "sin personas" puede traer personas, lo más importante primero y 10 pares incorrecto → correcto |
-| [`prompts/banco.md`](prompts/banco.md) | 20 prompts (retrato, producto, comida, ambiente, acción), cada uno en la versión común y en la de fotógrafo, con la imagen que generó cada uno |
+| [`prompts/banco.md`](prompts/banco.md) | 20 prompts (retrato, producto, comida, ambiente, acción), cada uno en la versión común y en la de fotógrafo, con la imagen que generó cada uno en la prueba |
 | [`exemplos/`](exemplos/README.md) | el caso medido: 3 pares de antes y después, con prompts, fecha, generador y lo que se cumplió y lo que no |
 | [`ferramentas/gerar_exemplos.py`](ferramentas/gerar_exemplos.py) | el script que generó los ejemplos con Codex (suscripción), para que repitas la prueba |
 

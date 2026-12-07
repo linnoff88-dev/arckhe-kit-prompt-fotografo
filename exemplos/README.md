@@ -2,7 +2,7 @@
 
 Mesmo assunto, mesmo gerador, mesmo formato. Muda só o prompt: à esquerda o pedido comum, à direita o pedido com a linguagem de câmera e luz do kit.
 
-- **Data:** 07/12/2026, entre 00:01 e 00:03 (horário de Brasília).
+- **Data:** 07/12/2026, imagens prontas entre 00:02 e 00:04 (horário de Brasília).
 - **Gerador:** Codex `image_gen`, pela assinatura do Codex (CLI `codex-cli 0.174.0`), sem API.
 - **Formato:** horizontal 3:2, 1536 × 1024, igual nos dois lados.
 - **Como foi pedido:** os dois lados de cada par passaram pelo mesmo envelope curto ("passe ao gerador exatamente o pedido abaixo, palavra por palavra, sem acrescentar estilo"). O script está em [`../ferramentas/gerar_exemplos.py`](../ferramentas/gerar_exemplos.py) e os prompts em [`pares.json`](pares.json).
