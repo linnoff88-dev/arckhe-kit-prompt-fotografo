@@ -4,7 +4,7 @@
 
 **Pide la imagen como la pide un fotógrafo: el plano, el ángulo, el lente, la luz y el color. Eso es lo que hace que la imagen y el video de IA dejen de parecer "de IA" y empiecen a parecer foto de profesional.** Kit gratuito de INEMA para quien crea contenido y no es fotógrafo: una chuleta de bolsillo de cámara y luz en lenguaje sencillo (en portugués), una chuleta para convertir imagen en video, una para escribir sin negaciones, 20 prompts en dos versiones y 3 pares de antes y después generados de verdad.
 
-🎬 Video: <!-- VIDEO -->
+🎬 Video: https://www.youtube.com/watch?v=hiEUl891ICg
 
 📖 Guía: https://inematds.github.io/kit-prompt-fotografo/guia/es/
 

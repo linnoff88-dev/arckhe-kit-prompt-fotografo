@@ -4,7 +4,7 @@
 
 **Ask for the image the way a photographer does: the shot, the angle, the lens, the light and the color. That's what makes AI images and video stop looking "AI-made" and start looking like professional photography.** A free INEMA kit for content creators who aren't photographers: a pocket cheat sheet for camera and light in plain language, a cheat sheet for turning images into video, one for writing without negation, 20 prompts in two versions and 3 real before-and-after pairs.
 
-🎬 Video: <!-- VIDEO -->
+🎬 Video: https://www.youtube.com/watch?v=hiEUl891ICg
 
 📖 Guide: https://inematds.github.io/kit-prompt-fotografo/guia/en/
 
