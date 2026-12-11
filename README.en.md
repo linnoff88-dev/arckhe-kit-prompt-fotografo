@@ -1,18 +1,18 @@
 # Photographer Prompt Kit
 
-[![Photographer Prompt Kit](guia/assets/banner-en.jpg)](https://inematds.github.io/kit-prompt-fotografo/guia/en/)
+[![Photographer Prompt Kit](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/en/)
 
-**Ask for the image the way a photographer does: the shot, the angle, the lens, the light and the color. That's what makes AI images and video stop looking "AI-made" and start looking like professional photography.** A free INEMA kit for content creators who aren't photographers: a pocket cheat sheet for camera and light in plain language, a cheat sheet for turning images into video, one for writing without negation, 20 prompts in two versions and 3 real before-and-after pairs.
+**Ask for the image the way a photographer does: the shot, the angle, the lens, the light and the color. That's what makes AI images and video stop looking "AI-made" and start looking like professional photography.** A free ARCKHÉ AI kit for content creators who aren't photographers: a pocket cheat sheet for camera and light in plain language, a cheat sheet for turning images into video, one for writing without negation, 20 prompts in two versions and 3 real before-and-after pairs.
 
 🎬 Video: https://www.youtube.com/watch?v=hiEUl891ICg
 
-📖 Guide: https://inematds.github.io/kit-prompt-fotografo/guia/en/
+📖 Guide: https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/en/
 
 [🇧🇷 Português](README.md) · 🇺🇸 English · [🇪🇸 Español](README.es.md)
 
 ## What it is
 
-You want your AI images and videos to look like a professional's photos, not "AI stuff." This free INEMA kit gives you the language photographers use (shot, angle, lens, light, and color), explained in plain language (the kit files are in Portuguese), with a ready-to-use prompt snippet for each term. It includes three cheat sheets (camera and light, image to video, no negation) and a bank of 20 tested prompts, each in a regular version and a photographer's version. You don't need a camera or any photography knowledge: all you need is the image generator you already use.
+You want your AI images and videos to look like a professional's photos, not "AI stuff." This free ARCKHÉ AI kit gives you the language photographers use (shot, angle, lens, light, and color), explained in plain language (the kit files are in Portuguese), with a ready-to-use prompt snippet for each term. It includes three cheat sheets (camera and light, image to video, no negation) and a bank of 20 tested prompts, each in a regular version and a photographer's version. You don't need a camera or any photography knowledge: all you need is the image generator you already use.
 
 ![Same generator, same subject: basic prompt on the left, photographer prompt on the right](exemplos/produto-antes-depois.jpg)
 
@@ -45,7 +45,7 @@ Photographer: Detail shot of a glass jar of honey and a wooden spoon on a dark w
 
 ## How to use it in 5 steps
 
-1. **Download the kit.** Green "Code" button → "Download ZIP" on GitHub, or `git clone https://github.com/inematds/kit-prompt-fotografo`.
+1. **Download the kit.** Green "Code" button → "Download ZIP" on GitHub, or `git clone https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo`.
 2. **Write the basic request** you'd normally write ("photo of a jar of honey").
 3. **Run it through the cheat sheet.** Open `cola/camera-e-luz.md` and pick one item from each block: shot, angle, lens, light, color. Assemble them in the order of the line above.
 4. **Clean up the request.** Check it against `cola/sem-negacao.md`: replace "no X" with what should appear, and put the subject in the first sentence.
@@ -57,7 +57,7 @@ Photographer: Detail shot of a glass jar of honey and a wooden spoon on a dark w
 
 | # | Step | Command or where | Who |
 |---|---|---|---|
-| 1 | Download the kit | `git clone https://github.com/inematds/kit-prompt-fotografo` | 🧠 |
+| 1 | Download the kit | `git clone https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo` | 🧠 |
 | 2 | Write the basic request and the goal of the image | your notebook or notes app | 🧠 |
 | 3 | Choose shot, angle, lens, light and color | `cola/camera-e-luz.md` | 🧠 |
 | 4 | Start from a similar template, if you like | `prompts/banco.md` | 🧠 |
@@ -78,16 +78,16 @@ An image generator has no lens and no light meter. "85 mm lens" or "5000 K" **pu
 
 ## Related courses and kits
 
-To go deeper, for free, at INEMA:
+To go deeper, for free, at ARCKHÉ AI:
 
-- **Image Prompting · Think Like a Director of Photography**, lessons 4 ("Choose the subject and the shot size"), 5 ("Describe the light and the surface") and 6 ("Organize the frame and the visual language"): https://inematds.github.io/curso-prompting-imagem/
-- **Show Up on Google and ChatGPT Kit:** https://inematds.github.io/kit-apareca-nas-ias/guia/
-- **How Much to Charge Kit:** https://inematds.github.io/kit-quanto-cobrar/guia/
-- **30-Day Challenge:** https://inematds.github.io/desafio-30-dias/guia/
-- **Faceless Content Kit:** https://inematds.github.io/kit-sem-aparecer/guia/
+- **Image Prompting · Think Like a Director of Photography**, lessons 4 ("Choose the subject and the shot size"), 5 ("Describe the light and the surface") and 6 ("Organize the frame and the visual language"): https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/curso-prompting-imagem/
+- **Show Up on Google and ChatGPT Kit:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
+- **How Much to Charge Kit:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
+- **30-Day Challenge:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
+- **Faceless Content Kit:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
 
-All open and free at [inema.club](https://inema.club).
+All open and free at [arckhe](https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo).
 
 ## License
 
-MIT, © 2026 INEMA. Use, adapt and share freely. See [LICENSE](LICENSE).
+MIT, © 2026 ARCKHÉ AI. Use, adapt and share freely. See [LICENSE](LICENSE).

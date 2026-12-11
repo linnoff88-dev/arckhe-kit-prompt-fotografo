@@ -120,4 +120,4 @@ Luz suave de janela vindo da direita, hora dourada, uns 3500 K.
 Paleta terrosa: bege, marrom e creme.
 ```
 
-Para aprofundar plano, luz e composição: curso grátis **Prompting de Imagem** do INEMA, aulas 4 ("Escolha o assunto e o tamanho do plano"), 5 ("Descreva a luz e a superfície") e 6 ("Organize o quadro e a linguagem visual"): https://inematds.github.io/curso-prompting-imagem/
+Para aprofundar plano, luz e composição: curso grátis **Prompting de Imagem** do ARCKHÉ AI, aulas 4 ("Escolha o assunto e o tamanho do plano"), 5 ("Descreva a luz e a superfície") e 6 ("Organize o quadro e a linguagem visual"): https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/curso-prompting-imagem/

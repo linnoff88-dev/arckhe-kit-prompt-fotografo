@@ -5,16 +5,17 @@
 -->
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photographer Prompt — free kit from INEMA</title>
-<meta name="description" content="Free kit from INEMA to stop your AI image and video from looking like AI: ask for the shot, the angle, the lens, the light and the color like a photographer. Cheat sheets in plain language, 20 tested prompts and 3 real before-and-after pairs.">
-<meta property="og:title" content="Photographer Prompt — free kit from INEMA">
-<meta property="og:description" content="Your image looks like AI. Ask for lens and light. It looks like a photo. Free at inema.club, right on the web.">
-<meta property="og:image" content="https://inematds.github.io/kit-prompt-fotografo/guia/assets/banner-en.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/kit-prompt-fotografo/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/kit-prompt-fotografo/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/kit-prompt-fotografo/guia/es/">
+<title>Photographer Prompt — free kit from ARCKHÉ AI</title>
+<meta name="description" content="Free kit from ARCKHÉ AI to stop your AI image and video from looking like AI: ask for the shot, the angle, the lens, the light and the color like a photographer. Cheat sheets in plain language, 20 tested prompts and 3 real before-and-after pairs.">
+<meta property="og:title" content="Photographer Prompt — free kit from ARCKHÉ AI">
+<meta property="og:description" content="Your image looks like AI. Ask for lens and light. It looks like a photo. Free at arckhe, right on the web.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -22,20 +23,20 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;
-    --amb:#FACC15; --amb-t:#FACC15;
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --fill:#6C67BD; --tinta:#0a0a14;
+    --amb:#6C67BD; --amb-t:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
     --ok:#4ade80; --bad:#F0918A;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb:#a16207; --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb:#6C67BD; --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --ok:#15803d; --bad:#A83426;
     color-scheme:light;
   }
@@ -46,7 +47,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -59,7 +60,7 @@
   .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -72,11 +73,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .forte{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.05rem,1.9vw,1.3rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.17rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -229,7 +230,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -279,9 +280,7 @@
 
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Sections">
     <a href="#kit">The kit</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#video">Video</a><a href="#prova">Before and after</a><a href="#relacionados">Courses</a>
@@ -323,7 +322,7 @@
 <!-- ========== IN ONE SENTENCE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">In one sentence</p>
-  <p class="frase"><strong>You want your AI images and videos to look like a professional's photos, not "AI stuff".</strong> This free INEMA kit gives you the language photographers use (the shot, the angle, the lens, the light and the color), explained in plain language (the kit files are in Portuguese), with a ready-made piece of prompt for each term. It has four parts:</p>
+  <p class="frase"><strong>You want your AI images and videos to look like a professional's photos, not "AI stuff".</strong> This free ARCKHÉ AI kit gives you the language photographers use (the shot, the angle, the lens, the light and the color), explained in plain language (the kit files are in Portuguese), with a ready-made piece of prompt for each term. It has four parts:</p>
   <ul class="tres-j">
     <li><b>the camera and light cheat sheet</b>: each photography term, what it means and how to ask for it;</li>
     <li><b>the image-to-video cheat sheet</b>: how to ask only for the motion when the image becomes a video;</li>
@@ -571,15 +570,15 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the request</span></button>
     </div>
-<pre id="pedidoTxt">Read the kit https://github.com/inematds/kit-prompt-fotografo: the README, the cheat sheets cola/camera-e-luz.md, cola/sem-negacao.md and cola/imagem-para-video.md, and the bank prompts/banco.md. I will tell you the image I want and what it is for. Before writing, ask me at most 3 short questions. Then write two versions of the prompt: the regular one and the photographer one, in the kit's order (what it is, shot and angle, lens and focus, light, palette), with the subject in the first sentence and no negation. Explain each choice in plain language. If I say the image will become a video, also write the motion prompt, following the image-to-video cheat sheet. Don't generate any image or change any file without my yes. Answer me in English.</pre>
+<pre id="pedidoTxt">Read the kit https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo: the README, the cheat sheets cola/camera-e-luz.md, cola/sem-negacao.md and cola/imagem-para-video.md, and the bank prompts/banco.md. I will tell you the image I want and what it is for. Before writing, ask me at most 3 short questions. Then write two versions of the prompt: the regular one and the photographer one, in the kit's order (what it is, shot and angle, lens and focus, light, palette), with the subject in the first sentence and no negation. Explain each choice in plain language. If I say the image will become a video, also write the motion prompt, following the image-to-video cheat sheet. Don't generate any image or change any file without my yes. Answer me in English.</pre>
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <p class="mut nota-ia">If your AI can't open links, open the cheat sheets through the links below, copy the text and paste it along with the request.</p>
 
   <div class="cartoes3">
-    <div class="bloco"><h3>Just want to use it, without installing anything?</h3><p class="mut">There is nothing to install: the cheat sheets open right in your browser. <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/camera-e-luz.md" target="_blank" rel="noopener">Camera and light (in Portuguese)</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/imagem-para-video.md" target="_blank" rel="noopener">Image to video (in Portuguese)</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/cola/sem-negacao.md" target="_blank" rel="noopener">No negation (in Portuguese)</a> · <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/prompts/banco.md" target="_blank" rel="noopener">Bank of 20 prompts (in Portuguese)</a>.</p></div>
-    <div class="bloco"><h3>Where do I download it?</h3><p class="mut">There is no installer: it is a folder with texts and images. It is in the repository <a href="https://github.com/inematds/kit-prompt-fotografo" target="_blank" rel="noopener">github.com/inematds/kit-prompt-fotografo</a>.</p></div>
-    <div class="bloco"><h3>Is it technical?</h3><p class="mut">The full process, step by step, and the script that reruns the before-and-after test are in the <a href="https://github.com/inematds/kit-prompt-fotografo#readme" target="_blank" rel="noopener">README</a>.</p></div>
+    <div class="bloco"><h3>Just want to use it, without installing anything?</h3><p class="mut">There is nothing to install: the cheat sheets open right in your browser. <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo/blob/HEAD/cola/camera-e-luz.md" target="_blank" rel="noopener">Camera and light (in Portuguese)</a> · <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo/blob/HEAD/cola/imagem-para-video.md" target="_blank" rel="noopener">Image to video (in Portuguese)</a> · <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo/blob/HEAD/cola/sem-negacao.md" target="_blank" rel="noopener">No negation (in Portuguese)</a> · <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo/blob/HEAD/prompts/banco.md" target="_blank" rel="noopener">Bank of 20 prompts (in Portuguese)</a>.</p></div>
+    <div class="bloco"><h3>Where do I download it?</h3><p class="mut">There is no installer: it is a folder with texts and images. It is in the repository <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-kit-prompt-fotografo</a>.</p></div>
+    <div class="bloco"><h3>Is it technical?</h3><p class="mut">The full process, step by step, and the script that reruns the before-and-after test are in the <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo#readme" target="_blank" rel="noopener">README</a>.</p></div>
   </div>
 </div></div></section>
 <!-- ========== VIDEO ========== -->
@@ -594,7 +593,7 @@
   <p class="kicker">Before and after</p>
   <h2>Same generator, same subject. Only the prompt changes.</h2>
   <p class="sub">On December 7, 2026 we generated 3 pairs with Codex's image generator (image_gen, through the subscription), all in the same landscape format, <strong>1 attempt per prompt, the first image</strong>, without picking the best one. On the left, the plain request; on the right, the photographer one. We also counted what the generator did not follow.</p>
-  <p class="sub">The prompts below are translated. The generator received them in Portuguese, exactly as in <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/exemplos/pares.json" target="_blank" rel="noopener">exemplos/pares.json</a> (in Portuguese).</p>
+  <p class="sub">The prompts below are translated. The generator received them in Portuguese, exactly as in <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo/blob/HEAD/exemplos/pares.json" target="_blank" rel="noopener">exemplos/pares.json</a> (in Portuguese).</p>
 
   <article class="par">
     <h3 class="par-tit"><span>1</span>Portrait</h3>
@@ -653,18 +652,18 @@
     <li>The plain prompt did not come out "ugly": it came out without decisions. The generator decided the shot, the light and the background.</li>
     <li>This case does not show that every generator follows prompts the same way. It is 3 pairs, 1 attempt each: an example, not a statistic.</li>
   </ul>
-  <p class="sub">The prompts, the date, the generator and the full-size images are in the <a href="https://github.com/inematds/kit-prompt-fotografo/blob/HEAD/exemplos/README.md" target="_blank" rel="noopener">kit's measured case (in Portuguese)</a>.</p>
+  <p class="sub">The prompts, the date, the generator and the full-size images are in the <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo/blob/HEAD/exemplos/README.md" target="_blank" rel="noopener">kit's measured case (in Portuguese)</a>.</p>
 </div></section>
 <!-- ========== RELATED COURSES AND KITS ========== -->
 <section id="relacionados"><div class="wrap">
   <p class="kicker">Related courses and kits</p>
   <h2>To go deeper, for free</h2>
   <div class="rel">
-    <a href="https://inematds.github.io/curso-prompting-imagem/" target="_blank" rel="noopener"><span class="tipo">Course</span><b>Image Prompting</b><span class="d">Think like a director of photography. Lessons 4, 5 and 6: shot, light and frame.</span></a>
-    <a href="https://inematds.github.io/kit-apareca-nas-ias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Show Up on Google and ChatGPT</b><span class="d">Make your site easy for AIs to find and read.</span></a>
-    <a href="https://inematds.github.io/kit-quanto-cobrar/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>How Much to Charge Kit</b><span class="d">Free kit from INEMA.</span></a>
-    <a href="https://inematds.github.io/desafio-30-dias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>30-Day Challenge</b><span class="d">Free kit from INEMA.</span></a>
-    <a href="https://inematds.github.io/kit-sem-aparecer/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Faceless Kit</b><span class="d">Free kit from INEMA.</span></a>
+    <a href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/curso-prompting-imagem/" target="_blank" rel="noopener"><span class="tipo">Course</span><b>Image Prompting</b><span class="d">Think like a director of photography. Lessons 4, 5 and 6: shot, light and frame.</span></a>
+    <a href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Show Up on Google and ChatGPT</b><span class="d">Make your site easy for AIs to find and read.</span></a>
+    <a href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>How Much to Charge Kit</b><span class="d">Free kit from ARCKHÉ AI.</span></a>
+    <a href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>30-Day Challenge</b><span class="d">Free kit from ARCKHÉ AI.</span></a>
+    <a href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Faceless Kit</b><span class="d">Free kit from ARCKHÉ AI.</span></a>
   </div>
 </div></section>
 
@@ -685,7 +684,7 @@
 <!-- ========== CLOSING ========== -->
 <section class="fecho"><div class="wrap">
   <h2>In your next image, who decides the light: you or the generator?</h2>
-  <p>Start today with the kit, free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
+  <p>Start today with the kit, free at <a href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo" target="_blank" rel="noopener">arckhe</a>, right on the web.</p>
   <div class="cta"><a class="btn" href="#comecar">Go to the request</a></div>
 </div></section>
 
@@ -693,9 +692,9 @@
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>Photographer Prompt · an INEMA kit</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/kit-prompt-fotografo" target="_blank" rel="noopener">GitHub</a>
+    <span>Photographer Prompt · an ARCKHÉ AI kit</span>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Light theme</button>
 </div></footer>

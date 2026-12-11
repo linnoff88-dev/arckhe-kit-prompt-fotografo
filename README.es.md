@@ -1,18 +1,18 @@
 # Kit Prompt de Fotógrafo
 
-[![Kit Prompt de Fotógrafo](guia/assets/banner-es.jpg)](https://inematds.github.io/kit-prompt-fotografo/guia/es/)
+[![Kit Prompt de Fotógrafo](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/es/)
 
-**Pide la imagen como la pide un fotógrafo: el plano, el ángulo, el lente, la luz y el color. Eso es lo que hace que la imagen y el video de IA dejen de parecer "de IA" y empiecen a parecer foto de profesional.** Kit gratuito de INEMA para quien crea contenido y no es fotógrafo: una chuleta de bolsillo de cámara y luz en lenguaje sencillo (en portugués), una chuleta para convertir imagen en video, una para escribir sin negaciones, 20 prompts en dos versiones y 3 pares de antes y después generados de verdad.
+**Pide la imagen como la pide un fotógrafo: el plano, el ángulo, el lente, la luz y el color. Eso es lo que hace que la imagen y el video de IA dejen de parecer "de IA" y empiecen a parecer foto de profesional.** Kit gratuito de ARCKHÉ AI para quien crea contenido y no es fotógrafo: una chuleta de bolsillo de cámara y luz en lenguaje sencillo (en portugués), una chuleta para convertir imagen en video, una para escribir sin negaciones, 20 prompts en dos versiones y 3 pares de antes y después generados de verdad.
 
 🎬 Video: https://www.youtube.com/watch?v=hiEUl891ICg
 
-📖 Guía: https://inematds.github.io/kit-prompt-fotografo/guia/es/
+📖 Guía: https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/es/
 
 [🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · 🇪🇸 Español
 
 ## Qué es
 
-Quieres que tus imágenes y videos de IA parezcan fotos de profesional, no "cosa de IA". Este kit gratuito de INEMA te da el lenguaje que usa el fotógrafo (el plano, el ángulo, el lente, la luz y el color), explicado en lenguaje sencillo (los archivos del kit están en portugués), con un fragmento de prompt listo para cada término. Incluye tres guías rápidas (cámara y luz, imagen a video, sin negación) y un banco de 20 prompts probados, cada uno en versión común y en versión de fotógrafo. No necesitas cámara ni saber de fotografía: basta con el generador de imágenes que ya usas.
+Quieres que tus imágenes y videos de IA parezcan fotos de profesional, no "cosa de IA". Este kit gratuito de ARCKHÉ AI te da el lenguaje que usa el fotógrafo (el plano, el ángulo, el lente, la luz y el color), explicado en lenguaje sencillo (los archivos del kit están en portugués), con un fragmento de prompt listo para cada término. Incluye tres guías rápidas (cámara y luz, imagen a video, sin negación) y un banco de 20 prompts probados, cada uno en versión común y en versión de fotógrafo. No necesitas cámara ni saber de fotografía: basta con el generador de imágenes que ya usas.
 
 ![Mismo generador, mismo tema: prompt común a la izquierda, prompt de fotógrafo a la derecha](exemplos/produto-antes-depois.jpg)
 
@@ -45,7 +45,7 @@ Fotógrafo: Plano detalle de un frasco de vidrio con miel y una cuchara de mader
 
 ## Cómo usarlo en 5 pasos
 
-1. **Descarga el kit.** Botón verde "Code" → "Download ZIP" en GitHub, o `git clone https://github.com/inematds/kit-prompt-fotografo`.
+1. **Descarga el kit.** Botón verde "Code" → "Download ZIP" en GitHub, o `git clone https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo`.
 2. **Escribe el pedido común** que ya harías ("foto de un frasco de miel").
 3. **Pásalo por la chuleta.** Abre `cola/camera-e-luz.md` y elige un elemento de cada bloque: plano, ángulo, lente, luz, color. Ármalo en el orden de la línea de arriba.
 4. **Limpia el pedido.** Revísalo con `cola/sem-negacao.md`: cambia "sin X" por lo que debe aparecer y pon el tema en la primera frase.
@@ -57,7 +57,7 @@ Fotógrafo: Plano detalle de un frasco de vidrio con miel y una cuchara de mader
 
 | # | Paso | Comando o dónde | Quién |
 |---|---|---|---|
-| 1 | Descargar el kit | `git clone https://github.com/inematds/kit-prompt-fotografo` | 🧠 |
+| 1 | Descargar el kit | `git clone https://github.com/linnoff88-dev/arckhe-kit-prompt-fotografo` | 🧠 |
 | 2 | Escribir el pedido común y el objetivo de la imagen | tu cuaderno o bloc de notas | 🧠 |
 | 3 | Elegir plano, ángulo, lente, luz y color | `cola/camera-e-luz.md` | 🧠 |
 | 4 | Partir de un modelo parecido, si quieres | `prompts/banco.md` | 🧠 |
@@ -78,16 +78,16 @@ El generador de imágenes no tiene lente ni fotómetro. "Lente de 85 mm" o "5000
 
 ## Cursos y kits relacionados
 
-Para profundizar, gratis, en INEMA:
+Para profundizar, gratis, en ARCKHÉ AI:
 
-- **Prompting de Imagen · Piensa como Director de Fotografía**, clases 4 ("Elige el tema y el tamaño del plano"), 5 ("Describe la luz y la superficie") y 6 ("Organiza el encuadre y el lenguaje visual"): https://inematds.github.io/curso-prompting-imagem/
-- **Kit Aparece en Google y en ChatGPT:** https://inematds.github.io/kit-apareca-nas-ias/guia/
-- **Kit Cuánto Cobrar:** https://inematds.github.io/kit-quanto-cobrar/guia/
-- **Desafío 30 Días:** https://inematds.github.io/desafio-30-dias/guia/
-- **Kit Sin Aparecer:** https://inematds.github.io/kit-sem-aparecer/guia/
+- **Prompting de Imagen · Piensa como Director de Fotografía**, clases 4 ("Elige el tema y el tamaño del plano"), 5 ("Describe la luz y la superficie") y 6 ("Organiza el encuadre y el lenguaje visual"): https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/curso-prompting-imagem/
+- **Kit Aparece en Google y en ChatGPT:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
+- **Kit Cuánto Cobrar:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
+- **Desafío 30 Días:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
+- **Kit Sin Aparecer:** https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo/guia/
 
-Todo abierto y gratuito en [inema.club](https://inema.club).
+Todo abierto y gratuito en [arckhe](https://linnoff88-dev.github.io/arckhe-kit-prompt-fotografo).
 
 ## Licencia
 
-MIT, © 2026 INEMA. Usa, adapta y comparte libremente. Consulta [LICENSE](LICENSE).
+MIT, © 2026 ARCKHÉ AI. Usa, adapta y comparte libremente. Consulta [LICENSE](LICENSE).
